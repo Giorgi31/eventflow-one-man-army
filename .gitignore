@@ -1,0 +1,18 @@
+# Supplied data and private course material must not enter the project repository.
+data/
+brief/
+slides/
+labs/
+announcements/
+PROMPT.md
+
+# Local environment and generated transient files.
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+tmp/
+prep/
+
+# Model snapshots are reproducible and should not be versioned.
+results/checkpoints/

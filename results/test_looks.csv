@@ -1,0 +1,2 @@
+timestamp,score_kind,reason,command,run_id,prediction_sha256,result
+2026-12-07 (time not recorded),precontrol_inspection,Assistant-run inspection displayed header and three sample labels before access control existed; no scoring or decisions used them,manual inspection,M001,,no score

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EventFlow - working presentation draft</title>
+  <style>
+    :root { font-family: "Helvetica Neue", Arial, sans-serif; color: #152b42; background: #e7ebef; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { display: grid; gap: 26px; padding: 26px 0; justify-items: center; }
+    .slide { position: relative; width: min(1280px, 96vw); aspect-ratio: 16 / 9; overflow: hidden; background: #fff; padding: 5.1% 6%; box-shadow: 0 8px 30px #213d501b; }
+    h1, h2, p { margin: 0; }
+    h1 { font-size: clamp(38px, 5.1vw, 68px); line-height: 1.08; letter-spacing: -.035em; }
+    h2 { font-size: clamp(29px, 3.2vw, 44px); line-height: 1.12; letter-spacing: -.025em; }
+    .eyebrow { font-size: clamp(14px, 1.3vw, 18px); font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #2b6b79; margin-bottom: 22px; }
+    .title-slide { color: #fff; background: #142c43; display: flex; flex-direction: column; justify-content: center; }
+    .title-slide .eyebrow { color: #8bd7d0; }
+    .subtitle { color: #d4e3e9; font-size: clamp(22px, 2.5vw, 34px); margin-top: 22px; }
+    .author { color: #a4bbc9; font-size: clamp(17px, 1.6vw, 21px); margin-top: 58px; }
+    .draft { position: absolute; top: 24px; right: 34px; font-size: clamp(11px, 1vw, 13px); font-weight: 700; color: #a14a3e; letter-spacing: .04em; }
+    .title-slide .draft { color: #f9bfad; }
+    .number { position: absolute; bottom: 22px; right: 34px; font-size: 14px; color: #68808e; }
+    .body { margin-top: 5%; }
+    .split { display: grid; grid-template-columns: 40% 56%; gap: 4%; align-items: center; }
+    .split img { width: 100%; height: auto; object-fit: contain; }
+    .metric { color: #246a73; font-weight: 700; font-size: clamp(27px, 3.2vw, 44px); line-height: 1.08; }
+    .label { font-size: clamp(16px, 1.7vw, 23px); line-height: 1.25; color: #475d70; margin-top: 8px; }
+    .spacer { height: 34px; }
+    .explain { font-size: clamp(18px, 1.9vw, 25px); line-height: 1.35; margin-top: 26px; }
+    .fine { color: #5d7180; font-size: clamp(13px, 1.3vw, 17px); line-height: 1.35; margin-top: 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: clamp(17px, 1.9vw, 25px); }
+    th { text-align: left; font-size: .75em; color: #617684; font-weight: 600; border-bottom: 1px solid #cbd6dd; padding: 0 0 11px; }
+    td { border-bottom: 1px solid #e5ebee; padding: 10px 0; }
+    th:last-child, td:last-child { text-align: right; }
+    .highlight { color: #176c70; font-weight: 700; }
+    .pending { color: #a14a3e; font-weight: 700; }
+    .result { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; margin-top: 9%; }
+    .result strong { display: block; color: #236b73; font-size: clamp(30px, 3.8vw, 52px); line-height: 1; margin-bottom: 14px; }
+    .result p { font-size: clamp(18px, 1.9vw, 25px); line-height: 1.3; }
+    .models { font-size: clamp(16px, 1.6vw, 21px); color: #496072; margin-top: 30px; }
+    .samples { margin-top: 5%; display: grid; grid-template-columns: 1fr 1fr; gap: 5%; }
+    .sample-label { color: #607786; font-size: clamp(14px, 1.3vw, 18px); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+    .sample { margin-top: 12px; font-size: clamp(18px, 1.8vw, 24px); line-height: 1.4; overflow-wrap: anywhere; }
+    .diagnostic { border-top: 1px solid #d7e0e5; margin-top: 32px; padding-top: 24px; font-size: clamp(17px, 1.8vw, 24px); line-height: 1.4; }
+    .conclusion { margin-top: 7%; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.36; }
+    .conclusion p + p { margin-top: 24px; }
+    .summary-pending { margin-top: 32px; color: #a14a3e; font-size: clamp(16px, 1.5vw, 20px); font-weight: 700; }
+    @page { size: 13.333in 7.5in; margin: 0; }
+    @media print { :root { background: #fff; } main { display: block; padding: 0; } .slide { width: 13.333in; height: 7.5in; aspect-ratio: auto; box-shadow: none; break-after: page; } .slide:last-child { break-after: auto; } }
+  </style>
+</head>
+<body>
+<main>
+  <section class="slide title-slide" aria-label="Slide 1: title">
+    <span class="draft">WORKING DRAFT</span>
+    <p class="eyebrow">AI2210 - Deep Learning</p>
+    <h1>EventFlow</h1>
+    <p class="subtitle">Predicting the next operational event</p>
+    <p class="author">Giorgi Kekenadze<br>One man army</p>
+    <span class="number">01</span>
+  </section>
+
+  <section class="slide" aria-label="Slide 2: evaluation">
+    <span class="draft">WORKING DRAFT</span>
+    <h2>Evaluation matches the prediction task</h2>
+    <div class="body split">
+      <div>
+        <p class="metric">6,500</p><p class="label">complete training systems</p>
+        <div class="spacer"></div>
+        <p class="metric">900</p><p class="label">observed test prefixes</p>
+        <p class="explain">Split whole systems. Match observed prefix lengths.</p>
+      </div>
+      <img src="../results/figures/eda_prefix_lengths.png" alt="Histogram comparing complete training history lengths with test prefix lengths">
+    </div>
+    <p class="fine">Median length: training 185 events; test prefixes 155 events. Source: EDA summary.</p>
+    <span class="number">02</span>
+  </section>
+
+  <section class="slide" aria-label="Slide 3: model comparison">
+    <span class="draft">WORKING DRAFT</span>
+    <h2>Recent history improves the classical baseline</h2>
+    <div class="body">
+      <table aria-label="Screening log-loss comparison">
+        <thead><tr><th>Validation model</th><th>Log loss</th></tr></thead>
+        <tbody>
+          <tr><td>Uniform</td><td>2.639</td></tr>
+          <tr><td>Previous-event transition</td><td>1.766</td></tr>
+          <tr><td>Current-record logistic</td><td>1.720</td></tr>
+          <tr class="highlight"><td>History logistic</td><td>1.598</td></tr>
+          <tr><td>GRU</td><td class="pending">PENDING</td></tr>
+          <tr><td>Transformer</td><td class="pending">PENDING</td></tr>
+        </tbody>
+      </table>
+      <p class="fine">Two screening folds, seed 2210. Lower is better. Separate confirmation folds: paired gain 0.121 ± 0.006, one seed.</p>
+    </div>
+    <span class="number">03</span>
+  </section>
+
+  <section class="slide" aria-label="Slide 4: ablations">
+    <span class="draft">WORKING DRAFT</span>
+    <h2>Which features helped the classical model?</h2>
+    <div class="result">
+      <div><strong>+0.121 ± 0.010</strong><p>loss when older event identities are removed</p></div>
+      <div><strong>+0.002 ± 0.001</strong><p>loss when sensor differences are removed</p></div>
+    </div>
+    <p class="explain">The sensor-difference hunch fell below the practical improvement bar.</p>
+    <p class="fine">One held-out fold; paired standard errors. Other time-history features remain in the event-identity ablation.</p>
+    <p class="models">Classical: event lags &nbsp;&nbsp; GRU: recurrent state &nbsp;&nbsp; Transformer: masked attention</p>
+    <span class="number">04</span>
+  </section>
+
+  <section class="slide" aria-label="Slide 5: generation">
+    <span class="draft">WORKING DRAFT</span>
+    <h2>Sampled event continuations</h2>
+    <div class="samples">
+      <div><p class="sample-label">Real future - first four events</p><p class="sample">RECOVERY, RECOVERY,<br>RECOVERY, LOAD_INCREASE</p></div>
+      <div><p class="sample-label">Sample - same prefix</p><p class="sample">LOAD_DECREASE, RECOVERY,<br>RECOVERY, RECOVERY</p></div>
+    </div>
+    <p class="diagnostic"><strong>Bigram divergence</strong> &nbsp; GRU 0.036 &nbsp; Markov 0.030 &nbsp; Independent 0.191</p>
+    <p class="fine">One held-out split; lower is better. 100 prefixes, four 20-event samples each. Real continuations were repeated, so diversity rates are not directly comparable.</p>
+    <span class="number">05</span>
+  </section>
+
+  <section class="slide" aria-label="Slide 6: conclusions">
+    <span class="draft">WORKING DRAFT</span>
+    <h2>Findings and limits</h2>
+    <div class="conclusion">
+      <p>Recent event identities improve the classical model on the tested fold.</p>
+      <p>The sampled GRU captures some local ordering; a simple transition generator is a strong reference.</p>
+      <p>Longer-range generation quality remains unverified.</p>
+    </div>
+    <p class="summary-pending">FINAL MODEL, DEEP COMPARISON AND TEST SCORE: PENDING</p>
+    <span class="number">06</span>
+  </section>
+</main>
+<!-- Speaker notes, timing, caveats and source run identifiers: deck/slide_source.md. -->
+</body>
+</html>

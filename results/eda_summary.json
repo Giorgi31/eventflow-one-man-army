@@ -1,0 +1,61 @@
+{
+  "class_fraction": {
+    "COMPONENT_REPLACED": 0.05034,
+    "CONTROL_ALERT": 0.00963,
+    "COOLING_ACTIVATED": 0.05534,
+    "COOLING_FAULT": 0.10177,
+    "EMERGENCY_STOP": 0.04233,
+    "LOAD_DECREASE": 0.02309,
+    "LOAD_INCREASE": 0.03674,
+    "MAINTENANCE_CHECK": 0.13701,
+    "PRESSURE_WARNING": 0.01453,
+    "RECOVERY": 0.26507,
+    "ROUTINE_CHECK": 0.01297,
+    "SENSOR_RESET": 0.01794,
+    "TEMP_WARNING": 0.12506,
+    "VIBRATION_WARNING": 0.10818
+  },
+  "classes": 14,
+  "gap_median_test": 0.955924999999997,
+  "gap_median_train": 0.9558900000000037,
+  "missing_fraction": {
+    "acoustic_level": 0.01267,
+    "ambient_index": 0.0,
+    "control_signal": 0.01553,
+    "coolant_flow": 0.0156,
+    "efficiency_estimate": 0.01265,
+    "load_reading": 0.01564,
+    "power_draw": 0.01555,
+    "pressure_reading": 0.01538,
+    "telemetry_ch_1": 0.01235,
+    "telemetry_ch_2": 0.01261,
+    "telemetry_ch_3": 0.01264,
+    "telemetry_ch_4": 0.01265,
+    "temp_probe_b": 0.01559,
+    "temperature_reading": 0.01544,
+    "vibration_probe_b": 0.01567,
+    "vibration_reading": 0.01564
+  },
+  "test_prefix_length": {
+    "10%": 103.0,
+    "50%": 155.0,
+    "90%": 205.0,
+    "count": 900.0,
+    "max": 220.0,
+    "mean": 154.253,
+    "min": 90.0,
+    "std": 37.573
+  },
+  "test_sequences": 900,
+  "train_length": {
+    "10%": 132.0,
+    "50%": 185.0,
+    "90%": 237.1,
+    "count": 6500.0,
+    "max": 250.0,
+    "mean": 185.225,
+    "min": 120.0,
+    "std": 38.101
+  },
+  "train_sequences": 6500
+}

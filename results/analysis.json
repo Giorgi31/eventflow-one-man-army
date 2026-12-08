@@ -1,0 +1,304 @@
+{
+  "run_id": "ANALYSIS-classical-fold2-seed2210",
+  "fold": 2,
+  "seed": 2210,
+  "sequences": 1129,
+  "examples": 3600,
+  "ablations": {
+    "full": {
+      "log_loss": 1.5533168743516548,
+      "removed_columns": []
+    },
+    "remove_sensors": {
+      "log_loss": 1.560630656389707,
+      "removed_columns": [
+        "current_load_reading",
+        "delta_load_reading",
+        "missing_load_reading",
+        "current_temperature_reading",
+        "delta_temperature_reading",
+        "missing_temperature_reading",
+        "current_temp_probe_b",
+        "delta_temp_probe_b",
+        "missing_temp_probe_b",
+        "current_vibration_reading",
+        "delta_vibration_reading",
+        "missing_vibration_reading",
+        "current_vibration_probe_b",
+        "delta_vibration_probe_b",
+        "missing_vibration_probe_b",
+        "current_pressure_reading",
+        "delta_pressure_reading",
+        "missing_pressure_reading",
+        "current_power_draw",
+        "delta_power_draw",
+        "missing_power_draw",
+        "current_coolant_flow",
+        "delta_coolant_flow",
+        "missing_coolant_flow",
+        "current_control_signal",
+        "delta_control_signal",
+        "missing_control_signal",
+        "current_ambient_index",
+        "delta_ambient_index",
+        "missing_ambient_index",
+        "current_efficiency_estimate",
+        "delta_efficiency_estimate",
+        "missing_efficiency_estimate",
+        "current_acoustic_level",
+        "delta_acoustic_level",
+        "missing_acoustic_level",
+        "current_telemetry_ch_1",
+        "delta_telemetry_ch_1",
+        "missing_telemetry_ch_1",
+        "current_telemetry_ch_2",
+        "delta_telemetry_ch_2",
+        "missing_telemetry_ch_2",
+        "current_telemetry_ch_3",
+        "delta_telemetry_ch_3",
+        "missing_telemetry_ch_3",
+        "current_telemetry_ch_4",
+        "delta_telemetry_ch_4",
+        "missing_telemetry_ch_4"
+      ],
+      "comparison_to_full": {
+        "candidate_minus_control": 0.0073137820380523855,
+        "improvement": -0.0073137820380523855,
+        "paired_bootstrap_se": 0.0029752393458228475,
+        "clears_practical_bar": false,
+        "clears_uncertainty_bar": false,
+        "sequences": 1129
+      }
+    },
+    "remove_time_gaps": {
+      "log_loss": 1.5582789516066555,
+      "removed_columns": [
+        "gap_lag_0",
+        "gap_lag_1",
+        "gap_lag_2",
+        "gap_lag_3"
+      ],
+      "comparison_to_full": {
+        "candidate_minus_control": 0.004962077255000795,
+        "improvement": -0.004962077255000795,
+        "paired_bootstrap_se": 0.0011911968057137605,
+        "clears_practical_bar": false,
+        "clears_uncertainty_bar": false,
+        "sequences": 1129
+      }
+    },
+    "context_1": {
+      "log_loss": 1.6747261438226895,
+      "removed_columns": [
+        "event_lag_1",
+        "event_lag_2",
+        "event_lag_3",
+        "event_lag_4",
+        "event_lag_5",
+        "event_lag_6",
+        "event_lag_7",
+        "event_lag_8",
+        "event_lag_9",
+        "event_lag_10",
+        "event_lag_11"
+      ],
+      "comparison_to_full": {
+        "candidate_minus_control": 0.12140926947103496,
+        "improvement": -0.12140926947103496,
+        "paired_bootstrap_se": 0.00950739487884197,
+        "clears_practical_bar": false,
+        "clears_uncertainty_bar": false,
+        "sequences": 1129
+      }
+    },
+    "remove_sensor_deltas": {
+      "log_loss": 1.5549353653367102,
+      "removed_columns": [
+        "delta_load_reading",
+        "delta_temperature_reading",
+        "delta_temp_probe_b",
+        "delta_vibration_reading",
+        "delta_vibration_probe_b",
+        "delta_pressure_reading",
+        "delta_power_draw",
+        "delta_coolant_flow",
+        "delta_control_signal",
+        "delta_ambient_index",
+        "delta_efficiency_estimate",
+        "delta_acoustic_level",
+        "delta_telemetry_ch_1",
+        "delta_telemetry_ch_2",
+        "delta_telemetry_ch_3",
+        "delta_telemetry_ch_4"
+      ],
+      "comparison_to_full": {
+        "candidate_minus_control": 0.0016184909850555011,
+        "improvement": -0.0016184909850555011,
+        "paired_bootstrap_se": 0.0013140238334313856,
+        "clears_practical_bar": false,
+        "clears_uncertainty_bar": false,
+        "sequences": 1129
+      }
+    }
+  },
+  "per_class": [
+    {
+      "target": "COMPONENT_REPLACED",
+      "count": 174,
+      "log_loss": 2.7317063418242475,
+      "accuracy": 0.05172413793103448
+    },
+    {
+      "target": "CONTROL_ALERT",
+      "count": 22,
+      "log_loss": 4.6487550997062606,
+      "accuracy": 0.0
+    },
+    {
+      "target": "COOLING_ACTIVATED",
+      "count": 184,
+      "log_loss": 2.6217203475396604,
+      "accuracy": 0.05434782608695652
+    },
+    {
+      "target": "COOLING_FAULT",
+      "count": 338,
+      "log_loss": 1.165028781956321,
+      "accuracy": 0.6893491124260355
+    },
+    {
+      "target": "EMERGENCY_STOP",
+      "count": 164,
+      "log_loss": 2.7619300415060946,
+      "accuracy": 0.054878048780487805
+    },
+    {
+      "target": "LOAD_DECREASE",
+      "count": 71,
+      "log_loss": 3.5767594652841272,
+      "accuracy": 0.028169014084507043
+    },
+    {
+      "target": "LOAD_INCREASE",
+      "count": 115,
+      "log_loss": 3.0343489003483906,
+      "accuracy": 0.02608695652173913
+    },
+    {
+      "target": "MAINTENANCE_CHECK",
+      "count": 475,
+      "log_loss": 1.7207152166539756,
+      "accuracy": 0.2926315789473684
+    },
+    {
+      "target": "PRESSURE_WARNING",
+      "count": 44,
+      "log_loss": 4.030867149187014,
+      "accuracy": 0.0
+    },
+    {
+      "target": "RECOVERY",
+      "count": 1134,
+      "log_loss": 0.4999492919088261,
+      "accuracy": 0.9338624338624338
+    },
+    {
+      "target": "ROUTINE_CHECK",
+      "count": 21,
+      "log_loss": 3.9438420337355344,
+      "accuracy": 0.0
+    },
+    {
+      "target": "SENSOR_RESET",
+      "count": 50,
+      "log_loss": 3.674638787617915,
+      "accuracy": 0.16
+    },
+    {
+      "target": "TEMP_WARNING",
+      "count": 406,
+      "log_loss": 1.5243820847602008,
+      "accuracy": 0.49014778325123154
+    },
+    {
+      "target": "VIBRATION_WARNING",
+      "count": 402,
+      "log_loss": 1.580164824285496,
+      "accuracy": 0.4975124378109453
+    }
+  ],
+  "by_length": [
+    {
+      "range": "(88.999, 119.0]",
+      "count": 864.0,
+      "log_loss": 1.4782432359792679
+    },
+    {
+      "range": "(119.0, 149.0]",
+      "count": 796.0,
+      "log_loss": 1.553855026265822
+    },
+    {
+      "range": "(149.0, 179.0]",
+      "count": 836.0,
+      "log_loss": 1.5834972437534014
+    },
+    {
+      "range": "(179.0, 220.0]",
+      "count": 1104.0,
+      "log_loss": 1.5888281658464052
+    }
+  ],
+  "confused_pairs": [
+    {
+      "true": "MAINTENANCE_CHECK",
+      "predicted": "COOLING_FAULT",
+      "count": 90
+    },
+    {
+      "true": "MAINTENANCE_CHECK",
+      "predicted": "VIBRATION_WARNING",
+      "count": 87
+    },
+    {
+      "true": "VIBRATION_WARNING",
+      "predicted": "MAINTENANCE_CHECK",
+      "count": 74
+    },
+    {
+      "true": "MAINTENANCE_CHECK",
+      "predicted": "RECOVERY",
+      "count": 73
+    },
+    {
+      "true": "COMPONENT_REPLACED",
+      "predicted": "RECOVERY",
+      "count": 71
+    },
+    {
+      "true": "COOLING_ACTIVATED",
+      "predicted": "TEMP_WARNING",
+      "count": 70
+    },
+    {
+      "true": "MAINTENANCE_CHECK",
+      "predicted": "TEMP_WARNING",
+      "count": 70
+    },
+    {
+      "true": "TEMP_WARNING",
+      "predicted": "VIBRATION_WARNING",
+      "count": 58
+    },
+    {
+      "true": "LOAD_INCREASE",
+      "predicted": "RECOVERY",
+      "count": 55
+    },
+    {
+      "true": "TEMP_WARNING",
+      "predicted": "MAINTENANCE_CHECK",
+      "count": 50
+    }
+  ]
+}
