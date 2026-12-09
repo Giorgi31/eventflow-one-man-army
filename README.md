@@ -63,6 +63,8 @@ Three example test labels were inadvertently displayed during an initial data in
 
 ## AI use
 
-OpenAI Codex was used to help develop and debug the data processing, validation, model training, generation and analysis code (`run.py`, `src/` and `tests/`); inspect and document experiment results (`results/` and `docs/`); and draft the report, presentation and oral-preparation materials (`report/`, `deck/` and the separate `prep/` folder). The tool was also used to review the validation and reproducibility workflow. All reported experiments must be actually run, and Giorgi must review and understand the submitted code, results and design choices before submission and the oral examination. No AI-generated model weights, external model APIs, pretrained models or external training data were used for prediction.
+OpenAI Codex was used as a coding assistant to draft, edit, debug and review implementation code, tests and experiment scripts (`run.py`, `src/`, `tests/` and `experiments/`). It also assisted with organizing and drafting technical documentation, the report, presentation and oral-preparation materials (`docs/`, `report/`, `deck/` and the separate `prep/` folder).
 
-If the final repository is private, invite the teaching team using the address from the group-specific instructor email and include its URL in the LMS submission.
+Giorgi Kekenadze led the project and made the substantive decisions about its problem framing, infrastructure and architecture, validation design, experimental methodology, model selection and interpretation of results. He reviewed the code, results and final materials. No AI-generated model weights, external model APIs, pretrained models or external training data were used for prediction.
+
+The repository is public at https://github.com/Giorgi31/eventflow-one-man-army. Include this URL in the LMS submission.

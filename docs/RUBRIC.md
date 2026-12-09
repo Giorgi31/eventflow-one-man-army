@@ -2,15 +2,15 @@
 
 Status key: `TODO`, `IN PROGRESS`, `DONE`, `BLOCKED`.
 
-Team: **One man army**. Member: **Giorgi Kekenadze**. The user reports a presentation on **15 December 2026**; its time and format are not yet confirmed. The private repository is `https://github.com/Giorgi31/eventflow-one-man-army`; instructor access remains to be granted.
+Team: **One man army**. Member: **Giorgi Kekenadze**. The user reports a presentation on **15 December 2026**; its time and format are not yet confirmed. The public repository is `https://github.com/Giorgi31/eventflow-one-man-army`.
 
 ## Delivery and schedule
 
 | Requirement | Evidence / artifact | Status |
 |---|---|---|
-| Report PDF, 5-8 pages excluding cover and references | `report/report.pdf`, built from `report/report.md`; seven total pages | DONE - full reproduction still running |
-| Team name, student names and repository link on cover | report cover; One man army / Giorgi Kekenadze and private repo URL | DONE |
-| Repository URL shared with teaching team | `README.md` submission checklist | TODO - private repo invite and LMS submission |
+| Report PDF, 5-8 pages excluding cover and references | `report/report.pdf`, built from `report/report.md`; seven total pages | DONE - fresh-clone full reproduction remains pending |
+| Team name, student names and repository link on cover | report cover; One man army / Giorgi Kekenadze and public repo URL | DONE |
+| Repository URL shared with teaching team | Public repository URL in `README.md`; LMS submission remains | TODO - submit URL through LMS |
 | One LMS submission at least two days before booked presentation slot | `docs/SUBMISSION_CHECKLIST.md`; 10 Dec midnight deadline is earlier than 13 Dec | TODO - presentation time needed |
 | Presentation and individual oral preparation | `deck/presentation.pdf`, `deck/slide_source.md`, separate `prep/ORAL_GUIDE.md` | IN PROGRESS - Giorgi's rehearsal and review |
 | Confirm 5-minute vs 10-minute presentation conflict | instructor confirmation recorded in journal | BLOCKED - user/instructor action |

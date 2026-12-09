@@ -10,7 +10,8 @@ The project is not ready until all applicable items are checked.
 - [ ] Reproduce the submitted results from a fresh clone using the provided data and pinned requirements.
 - [ ] Run the numbers check and independent rubric, leakage, code and wording review.
 - [ ] Giorgi reads and understands every submitted line, result and design decision, and reviews relevant labs.
-- [ ] Create the Git repository, add its URL to the report cover and LMS submission, and invite the instructor if private.
+- [x] Create and publish the Git repository; its URL is on the report cover: https://github.com/Giorgi31/eventflow-one-man-army.
+- [ ] Submit the repository URL through the LMS.
 - [ ] Confirm that the solo team and 15 December slot are approved, and whether the presentation is five or ten minutes.
 - [ ] Submit one report PDF and repository URL through the LMS by the earlier applicable deadline, currently 10 December 2026 at midnight.
 

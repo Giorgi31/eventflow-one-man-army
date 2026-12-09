@@ -105,7 +105,7 @@ For one prefix, the real future begins RECOVERY, RECOVERY, RECOVERY, LOAD_INCREA
 
 Development uses training histories and the observed, unlabelled test-prefix lengths. During initial inspection, the header and three example test labels were displayed before the access controls were established. No score, aggregate, training or tuning decision used those labels. The incident is recorded in the test-look log and must be stated plainly. The predeclared uniform sanity look scored 2.63906 and the refrozen selected model's final look scored 1.55737; the scoring log records purpose and prediction hash (`results/test_looks.csv`).
 
-The repository contains the code, dependency file, experiment log, instructions, output probabilities and analysis artifacts needed to reproduce the frozen result. Its README documents the reproduction command and the separately logged verification of the exact scored prediction file. The repository is private; the teaching team requires access.
+The repository contains the code, dependency file, experiment log, instructions, output probabilities and analysis artifacts needed to reproduce the frozen result. Its README documents the reproduction command and the separately logged verification of the exact scored prediction file. The repository is public at https://github.com/Giorgi31/eventflow-one-man-army.
 
 ## References
 
