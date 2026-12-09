@@ -1,6 +1,6 @@
 # EventFlow - five-minute presentation source
 
-Giorgi Kekenadze, One man army. The reduced-input GRU has been refit and scored. Ablation and generation numbers are from one held-out fold. The announced presentation duration is five minutes; a group-specific email mentions ten minutes, so confirm the applicable duration. Each slide is one static block with no staged text.
+Giorgi Kekenadze, One man army. The reduced-input GRU has been refit and scored. Ablation and generation numbers are from one held-out fold. The course announcement specifies a five-minute group presentation followed by an individual oral of about ten minutes; check whether any group-specific instructions change this. Each slide is one static block with no staged text.
 
 ## Slide 1 - EventFlow: predicting the next event
 
