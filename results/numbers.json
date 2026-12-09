@@ -2147,6 +2147,42 @@
       "timestamp": "2026-12-08T17:28:49+00:00",
       "verdict": "analysis"
     },
+    "AVG-gru-remove_numeric_and_time-screen-20261209T181140319430Z": {
+      "artifact": "results/runs/AVG-gru-remove_numeric_and_time-screen-20261209T181140319430Z_oof.csv",
+      "config": {
+        "paired": {
+          "candidate_minus_control": -0.004994992731085638,
+          "clears_practical_bar": false,
+          "clears_uncertainty_bar": true,
+          "improvement": 0.004994992731085638,
+          "paired_bootstrap_se": 0.0012764079888496556,
+          "sequences": 2207
+        },
+        "seed_runs": [
+          "D-gru-s2210-20261208T121337Z-063",
+          "D-gru-remove_numeric_and_time-s2211-20261208T172134Z-072"
+        ]
+      },
+      "context": "",
+      "control_run": "D-gru-s2210-20261208T121337Z-063",
+      "cutoff_median": "",
+      "cutoff_p90": "",
+      "cv_logloss": "1.5412335570190534",
+      "cv_se": "",
+      "features": "",
+      "folds": "0,1",
+      "interpretation": "Current prediction-weighted sequence bootstrap and fixed split/sampling seeds.",
+      "model": "gru",
+      "paired_improvement": "0.004994992731085638",
+      "paired_se": "0.0012764079888496556",
+      "reason": "Two-seed probability mean against same-seed single GRU",
+      "record_status": "current",
+      "run_id": "AVG-gru-remove_numeric_and_time-screen-20261209T181140319430Z",
+      "seeds": "2210,2211",
+      "stage": "seed_average",
+      "timestamp": "2026-12-09T18:11:40+00:00",
+      "verdict": "reject"
+    },
     "AVG-gru-remove_numeric_and_time-screen-2210-2211": {
       "artifact": "results/runs/AVG-gru-remove_numeric_and_time-screen-2210-2211_oof.csv",
       "config": {
@@ -6843,6 +6879,171 @@
       "timestamp": "2026-12-08T22:51:46+00:00",
       "verdict": "measured"
     },
+    "REPRO-full-12-vs-6-20261209T181140724345Z": {
+      "artifact": "results/runs/D-gru-s2210-20261208T070613Z-042_oof.csv",
+      "config": {
+        "candidate_run": "D-gru-s2210-20261208T070613Z-042",
+        "paired": {
+          "candidate_minus_control": 0.001034665553611112,
+          "clears_practical_bar": false,
+          "clears_uncertainty_bar": false,
+          "improvement": -0.001034665553611112,
+          "paired_bootstrap_se": 0.0007981999069626864,
+          "sequences": 2207
+        }
+      },
+      "context": "",
+      "control_run": "D-gru-s2210-20261208T120328Z-052",
+      "cutoff_median": "",
+      "cutoff_p90": "",
+      "cv_logloss": "",
+      "cv_se": "",
+      "features": "",
+      "folds": "0,1",
+      "interpretation": "Current prediction-weighted sequence bootstrap and fixed split/sampling seeds.",
+      "model": "gru",
+      "paired_improvement": "-0.001034665553611112",
+      "paired_se": "0.0007981999069626864",
+      "reason": "Recomputed from matched OOF losses",
+      "record_status": "current",
+      "run_id": "REPRO-full-12-vs-6-20261209T181140724345Z",
+      "seeds": "2210",
+      "stage": "recomputed_pair",
+      "timestamp": "2026-12-09T18:11:40+00:00",
+      "verdict": "measured"
+    },
+    "REPRO-full-gru-vs-transformer-0-1-s2210-20261209T181140419510Z": {
+      "artifact": "results/runs/D-gru-s2210-20261208T120328Z-052_oof.csv",
+      "config": {
+        "candidate_run": "D-gru-s2210-20261208T120328Z-052",
+        "paired": {
+          "candidate_minus_control": -0.019849888557499997,
+          "clears_practical_bar": true,
+          "clears_uncertainty_bar": true,
+          "improvement": 0.019849888557499997,
+          "paired_bootstrap_se": 0.004202551013589478,
+          "sequences": 2207
+        }
+      },
+      "context": "",
+      "control_run": "D-transformer-s2210-20261207T195925Z-031",
+      "cutoff_median": "",
+      "cutoff_p90": "",
+      "cv_logloss": "",
+      "cv_se": "",
+      "features": "",
+      "folds": "0,1",
+      "interpretation": "Current prediction-weighted sequence bootstrap and fixed split/sampling seeds.",
+      "model": "gru",
+      "paired_improvement": "0.019849888557499997",
+      "paired_se": "0.004202551013589478",
+      "reason": "Recomputed from matched OOF losses",
+      "record_status": "current",
+      "run_id": "REPRO-full-gru-vs-transformer-0-1-s2210-20261209T181140419510Z",
+      "seeds": "2210",
+      "stage": "recomputed_pair",
+      "timestamp": "2026-12-09T18:11:40+00:00",
+      "verdict": "measured"
+    },
+    "REPRO-full-gru-vs-transformer-0-1-s2211-20261209T181140445814Z": {
+      "artifact": "results/runs/D-gru-s2211-20261208T120331Z-053_oof.csv",
+      "config": {
+        "candidate_run": "D-gru-s2211-20261208T120331Z-053",
+        "paired": {
+          "candidate_minus_control": -0.024582081935972225,
+          "clears_practical_bar": true,
+          "clears_uncertainty_bar": true,
+          "improvement": 0.024582081935972225,
+          "paired_bootstrap_se": 0.004084355909938417,
+          "sequences": 2207
+        }
+      },
+      "context": "",
+      "control_run": "D-transformer-s2211-20261207T195925Z-032",
+      "cutoff_median": "",
+      "cutoff_p90": "",
+      "cv_logloss": "",
+      "cv_se": "",
+      "features": "",
+      "folds": "0,1",
+      "interpretation": "Current prediction-weighted sequence bootstrap and fixed split/sampling seeds.",
+      "model": "gru",
+      "paired_improvement": "0.024582081935972225",
+      "paired_se": "0.004084355909938417",
+      "reason": "Recomputed from matched OOF losses",
+      "record_status": "current",
+      "run_id": "REPRO-full-gru-vs-transformer-0-1-s2211-20261209T181140445814Z",
+      "seeds": "2211",
+      "stage": "recomputed_pair",
+      "timestamp": "2026-12-09T18:11:40+00:00",
+      "verdict": "measured"
+    },
+    "REPRO-full-gru-vs-transformer-2-3-4-s2210-20261209T181140585416Z": {
+      "artifact": "results/runs/D-gru-s2210-20261208T070840Z-044_oof.csv",
+      "config": {
+        "candidate_run": "D-gru-s2210-20261208T070840Z-044",
+        "paired": {
+          "candidate_minus_control": -0.015931784401574077,
+          "clears_practical_bar": true,
+          "clears_uncertainty_bar": true,
+          "improvement": 0.015931784401574077,
+          "paired_bootstrap_se": 0.0034227903687036585,
+          "sequences": 3360
+        }
+      },
+      "context": "",
+      "control_run": "D-transformer-s2210-20261208T070553Z-040",
+      "cutoff_median": "",
+      "cutoff_p90": "",
+      "cv_logloss": "",
+      "cv_se": "",
+      "features": "",
+      "folds": "2,3,4",
+      "interpretation": "Current prediction-weighted sequence bootstrap and fixed split/sampling seeds.",
+      "model": "gru",
+      "paired_improvement": "0.015931784401574077",
+      "paired_se": "0.0034227903687036585",
+      "reason": "Recomputed from matched OOF losses",
+      "record_status": "current",
+      "run_id": "REPRO-full-gru-vs-transformer-2-3-4-s2210-20261209T181140585416Z",
+      "seeds": "2210",
+      "stage": "recomputed_pair",
+      "timestamp": "2026-12-09T18:11:40+00:00",
+      "verdict": "measured"
+    },
+    "REPRO-full-gru-vs-transformer-2-3-4-s2211-20261209T181140630549Z": {
+      "artifact": "results/runs/D-gru-s2211-20261208T070840Z-045_oof.csv",
+      "config": {
+        "candidate_run": "D-gru-s2211-20261208T070840Z-045",
+        "paired": {
+          "candidate_minus_control": -0.014076783037592591,
+          "clears_practical_bar": true,
+          "clears_uncertainty_bar": true,
+          "improvement": 0.014076783037592591,
+          "paired_bootstrap_se": 0.003375995813194492,
+          "sequences": 3360
+        }
+      },
+      "context": "",
+      "control_run": "D-transformer-s2211-20261208T070553Z-041",
+      "cutoff_median": "",
+      "cutoff_p90": "",
+      "cv_logloss": "",
+      "cv_se": "",
+      "features": "",
+      "folds": "2,3,4",
+      "interpretation": "Current prediction-weighted sequence bootstrap and fixed split/sampling seeds.",
+      "model": "gru",
+      "paired_improvement": "0.014076783037592591",
+      "paired_se": "0.003375995813194492",
+      "reason": "Recomputed from matched OOF losses",
+      "record_status": "current",
+      "run_id": "REPRO-full-gru-vs-transformer-2-3-4-s2211-20261209T181140630549Z",
+      "seeds": "2211",
+      "stage": "recomputed_pair",
+      "timestamp": "2026-12-09T18:11:40+00:00",
+      "verdict": "measured"
+    },
     "REPRO-reduced-vs-full-0-1-20261208T225146375619Z": {
       "artifact": "results/runs/D-gru-s2210-20261208T121337Z-063_oof.csv",
       "config": {
@@ -6874,6 +7075,39 @@
       "seeds": "2210",
       "stage": "recomputed_pair",
       "timestamp": "2026-12-08T22:51:46+00:00",
+      "verdict": "measured"
+    },
+    "REPRO-reduced-vs-full-0-1-20261209T181140367800Z": {
+      "artifact": "results/runs/D-gru-s2210-20261208T121337Z-063_oof.csv",
+      "config": {
+        "candidate_run": "D-gru-s2210-20261208T121337Z-063",
+        "paired": {
+          "candidate_minus_control": 0.008071973180555555,
+          "clears_practical_bar": false,
+          "clears_uncertainty_bar": false,
+          "improvement": -0.008071973180555555,
+          "paired_bootstrap_se": 0.0018691682920599468,
+          "sequences": 2207
+        }
+      },
+      "context": "",
+      "control_run": "D-gru-s2210-20261208T120328Z-052",
+      "cutoff_median": "",
+      "cutoff_p90": "",
+      "cv_logloss": "",
+      "cv_se": "",
+      "features": "",
+      "folds": "0,1",
+      "interpretation": "Current prediction-weighted sequence bootstrap and fixed split/sampling seeds.",
+      "model": "gru",
+      "paired_improvement": "-0.008071973180555555",
+      "paired_se": "0.0018691682920599468",
+      "reason": "Recomputed from matched OOF losses",
+      "record_status": "current",
+      "run_id": "REPRO-reduced-vs-full-0-1-20261209T181140367800Z",
+      "seeds": "2210",
+      "stage": "recomputed_pair",
+      "timestamp": "2026-12-09T18:11:40+00:00",
       "verdict": "measured"
     },
     "REPRO-reduced-vs-full-2-3-4-20261208T225146449893Z": {
@@ -6909,6 +7143,39 @@
       "timestamp": "2026-12-08T22:51:46+00:00",
       "verdict": "measured"
     },
+    "REPRO-reduced-vs-full-2-3-4-20261209T181140497118Z": {
+      "artifact": "results/runs/D-gru-remove_numeric_and_time-s2210-20261208T171656Z-067_oof.csv",
+      "config": {
+        "candidate_run": "D-gru-remove_numeric_and_time-s2210-20261208T171656Z-067",
+        "paired": {
+          "candidate_minus_control": 0.006022099937222221,
+          "clears_practical_bar": false,
+          "clears_uncertainty_bar": false,
+          "improvement": -0.006022099937222221,
+          "paired_bootstrap_se": 0.0015813645194581551,
+          "sequences": 3360
+        }
+      },
+      "context": "",
+      "control_run": "D-gru-s2210-20261208T070840Z-044",
+      "cutoff_median": "",
+      "cutoff_p90": "",
+      "cv_logloss": "",
+      "cv_se": "",
+      "features": "",
+      "folds": "2,3,4",
+      "interpretation": "Current prediction-weighted sequence bootstrap and fixed split/sampling seeds.",
+      "model": "gru",
+      "paired_improvement": "-0.006022099937222221",
+      "paired_se": "0.0015813645194581551",
+      "reason": "Recomputed from matched OOF losses",
+      "record_status": "current",
+      "run_id": "REPRO-reduced-vs-full-2-3-4-20261209T181140497118Z",
+      "seeds": "2210",
+      "stage": "recomputed_pair",
+      "timestamp": "2026-12-09T18:11:40+00:00",
+      "verdict": "measured"
+    },
     "REPRO-reduced-vs-transformer-0-1-20261208T225146400773Z": {
       "artifact": "results/runs/D-gru-s2210-20261208T121337Z-063_oof.csv",
       "config": {
@@ -6940,6 +7207,39 @@
       "seeds": "2210",
       "stage": "recomputed_pair",
       "timestamp": "2026-12-08T22:51:46+00:00",
+      "verdict": "measured"
+    },
+    "REPRO-reduced-vs-transformer-0-1-20261209T181140393811Z": {
+      "artifact": "results/runs/D-gru-s2210-20261208T121337Z-063_oof.csv",
+      "config": {
+        "candidate_run": "D-gru-s2210-20261208T121337Z-063",
+        "paired": {
+          "candidate_minus_control": -0.011777915376944444,
+          "clears_practical_bar": true,
+          "clears_uncertainty_bar": true,
+          "improvement": 0.011777915376944444,
+          "paired_bootstrap_se": 0.004386221205556329,
+          "sequences": 2207
+        }
+      },
+      "context": "",
+      "control_run": "D-transformer-s2210-20261207T195925Z-031",
+      "cutoff_median": "",
+      "cutoff_p90": "",
+      "cv_logloss": "",
+      "cv_se": "",
+      "features": "",
+      "folds": "0,1",
+      "interpretation": "Current prediction-weighted sequence bootstrap and fixed split/sampling seeds.",
+      "model": "gru",
+      "paired_improvement": "0.011777915376944444",
+      "paired_se": "0.004386221205556329",
+      "reason": "Recomputed from matched OOF losses",
+      "record_status": "current",
+      "run_id": "REPRO-reduced-vs-transformer-0-1-20261209T181140393811Z",
+      "seeds": "2210",
+      "stage": "recomputed_pair",
+      "timestamp": "2026-12-09T18:11:40+00:00",
       "verdict": "measured"
     },
     "REPRO-reduced-vs-transformer-2-3-4-20261208T225146493375Z": {
@@ -6975,6 +7275,39 @@
       "timestamp": "2026-12-08T22:51:46+00:00",
       "verdict": "measured"
     },
+    "REPRO-reduced-vs-transformer-2-3-4-20261209T181140542069Z": {
+      "artifact": "results/runs/D-gru-remove_numeric_and_time-s2210-20261208T171656Z-067_oof.csv",
+      "config": {
+        "candidate_run": "D-gru-remove_numeric_and_time-s2210-20261208T171656Z-067",
+        "paired": {
+          "candidate_minus_control": -0.009909684464351852,
+          "clears_practical_bar": false,
+          "clears_uncertainty_bar": true,
+          "improvement": 0.009909684464351852,
+          "paired_bootstrap_se": 0.003557874019899609,
+          "sequences": 3360
+        }
+      },
+      "context": "",
+      "control_run": "D-transformer-s2210-20261208T070553Z-040",
+      "cutoff_median": "",
+      "cutoff_p90": "",
+      "cv_logloss": "",
+      "cv_se": "",
+      "features": "",
+      "folds": "2,3,4",
+      "interpretation": "Current prediction-weighted sequence bootstrap and fixed split/sampling seeds.",
+      "model": "gru",
+      "paired_improvement": "0.009909684464351852",
+      "paired_se": "0.003557874019899609",
+      "reason": "Recomputed from matched OOF losses",
+      "record_status": "current",
+      "run_id": "REPRO-reduced-vs-transformer-2-3-4-20261209T181140542069Z",
+      "seeds": "2210",
+      "stage": "recomputed_pair",
+      "timestamp": "2026-12-09T18:11:40+00:00",
+      "verdict": "measured"
+    },
     "REPRO-remove_numeric-screen-20261208T225146523925Z": {
       "artifact": "results/runs/D-gru-s2210-20261208T121154Z-061_oof.csv",
       "config": {
@@ -7006,6 +7339,39 @@
       "seeds": "2210",
       "stage": "recomputed_pair",
       "timestamp": "2026-12-08T22:51:46+00:00",
+      "verdict": "measured"
+    },
+    "REPRO-remove_numeric-screen-20261209T181140661805Z": {
+      "artifact": "results/runs/D-gru-s2210-20261208T121154Z-061_oof.csv",
+      "config": {
+        "candidate_run": "D-gru-s2210-20261208T121154Z-061",
+        "paired": {
+          "candidate_minus_control": 0.006069310421944443,
+          "clears_practical_bar": false,
+          "clears_uncertainty_bar": false,
+          "improvement": -0.006069310421944443,
+          "paired_bootstrap_se": 0.0019400986916786676,
+          "sequences": 2207
+        }
+      },
+      "context": "",
+      "control_run": "D-gru-s2210-20261208T120328Z-052",
+      "cutoff_median": "",
+      "cutoff_p90": "",
+      "cv_logloss": "",
+      "cv_se": "",
+      "features": "",
+      "folds": "0,1",
+      "interpretation": "Current prediction-weighted sequence bootstrap and fixed split/sampling seeds.",
+      "model": "gru",
+      "paired_improvement": "-0.006069310421944443",
+      "paired_se": "0.0019400986916786676",
+      "reason": "Recomputed from matched OOF losses",
+      "record_status": "current",
+      "run_id": "REPRO-remove_numeric-screen-20261209T181140661805Z",
+      "seeds": "2210",
+      "stage": "recomputed_pair",
+      "timestamp": "2026-12-09T18:11:40+00:00",
       "verdict": "measured"
     },
     "REPRO-remove_numeric_and_time-12-vs-6-20261208T225146611674Z": {
@@ -7041,6 +7407,39 @@
       "timestamp": "2026-12-08T22:51:46+00:00",
       "verdict": "measured"
     },
+    "REPRO-remove_numeric_and_time-12-vs-6-20261209T181140754796Z": {
+      "artifact": "results/runs/D-gru-remove_numeric_and_time-s2210-20261208T172309Z-074_oof.csv",
+      "config": {
+        "candidate_run": "D-gru-remove_numeric_and_time-s2210-20261208T172309Z-074",
+        "paired": {
+          "candidate_minus_control": 0.0016167007440277795,
+          "clears_practical_bar": false,
+          "clears_uncertainty_bar": false,
+          "improvement": -0.0016167007440277795,
+          "paired_bootstrap_se": 0.0007582285293400463,
+          "sequences": 2207
+        }
+      },
+      "context": "",
+      "control_run": "D-gru-s2210-20261208T121337Z-063",
+      "cutoff_median": "",
+      "cutoff_p90": "",
+      "cv_logloss": "",
+      "cv_se": "",
+      "features": "",
+      "folds": "0,1",
+      "interpretation": "Current prediction-weighted sequence bootstrap and fixed split/sampling seeds.",
+      "model": "gru",
+      "paired_improvement": "-0.0016167007440277795",
+      "paired_se": "0.0007582285293400463",
+      "reason": "Recomputed from matched OOF losses",
+      "record_status": "current",
+      "run_id": "REPRO-remove_numeric_and_time-12-vs-6-20261209T181140754796Z",
+      "seeds": "2210",
+      "stage": "recomputed_pair",
+      "timestamp": "2026-12-09T18:11:40+00:00",
+      "verdict": "measured"
+    },
     "REPRO-remove_time_gap-screen-20261208T225146553305Z": {
       "artifact": "results/runs/D-gru-s2210-20261208T121331Z-062_oof.csv",
       "config": {
@@ -7072,6 +7471,39 @@
       "seeds": "2210",
       "stage": "recomputed_pair",
       "timestamp": "2026-12-08T22:51:46+00:00",
+      "verdict": "measured"
+    },
+    "REPRO-remove_time_gap-screen-20261209T181140693433Z": {
+      "artifact": "results/runs/D-gru-s2210-20261208T121331Z-062_oof.csv",
+      "config": {
+        "candidate_run": "D-gru-s2210-20261208T121331Z-062",
+        "paired": {
+          "candidate_minus_control": 0.000320683430972221,
+          "clears_practical_bar": false,
+          "clears_uncertainty_bar": false,
+          "improvement": -0.000320683430972221,
+          "paired_bootstrap_se": 0.00021387910829109722,
+          "sequences": 2207
+        }
+      },
+      "context": "",
+      "control_run": "D-gru-s2210-20261208T120328Z-052",
+      "cutoff_median": "",
+      "cutoff_p90": "",
+      "cv_logloss": "",
+      "cv_se": "",
+      "features": "",
+      "folds": "0,1",
+      "interpretation": "Current prediction-weighted sequence bootstrap and fixed split/sampling seeds.",
+      "model": "gru",
+      "paired_improvement": "-0.000320683430972221",
+      "paired_se": "0.00021387910829109722",
+      "reason": "Recomputed from matched OOF losses",
+      "record_status": "current",
+      "run_id": "REPRO-remove_time_gap-screen-20261209T181140693433Z",
+      "seeds": "2210",
+      "stage": "recomputed_pair",
+      "timestamp": "2026-12-09T18:11:40+00:00",
       "verdict": "measured"
     },
     "V-history_logistic-s2210-20261207T184022Z-007": {

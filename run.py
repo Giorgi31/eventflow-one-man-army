@@ -12,7 +12,6 @@ import csv
 import hashlib
 import json
 import os
-import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -587,8 +586,9 @@ def main() -> None:
                 run_deep(train, lengths, "gru", [0, 1], 6, [2210, 2211], args.variant)
                 run_deep(train, lengths, "gru", [0, 1], 12, [2210], args.variant)
                 run_deep(train, lengths, "gru", None, args.epochs, [2210, 2211], args.variant)
-                subprocess.run([sys.executable, str(ROOT / "experiments" / "seed_average.py"), "--variant", args.variant], cwd=ROOT, check=True)
-                subprocess.run([sys.executable, str(ROOT / "experiments" / "recompute_pairs.py")], cwd=ROOT, check=True)
+                from eventflow.comparisons import recompute_pairs, seed_average
+                seed_average(ROOT, args.variant)
+                recompute_pairs(ROOT)
             run_deep_analysis(train, lengths, args.epochs, args.variant or "full")
             variants = ("remove_event", "remove_metadata", "context_1", "context_4") if args.variant == "remove_numeric_and_time" else ("remove_numeric", "remove_time_gap", "context_1", "context_4")
             for variant in variants:

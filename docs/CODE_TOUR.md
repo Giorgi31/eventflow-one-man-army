@@ -12,6 +12,7 @@ All shapes use `B` for batch size, `T` for observed events and `C=14` for event 
 | `models.py:TransformerClassifier` | Apply causally masked self-attention over the prefix | same shapes → logits `[B,C]` | Deep sequence comparison |
 | `evaluate.py:cross_validate_baseline` and `cross_validate_deep` | Keep whole systems separate; fit preprocessing only inside folds | histories and test prefix lengths → per-prefix losses, probabilities and fold scores | Validation comparison |
 | `evaluate.py:paired_bootstrap` | Resample systems and compare paired losses | matched per-prefix losses → improvement and standard error | Adoption decisions |
+| `comparisons.py` | Recompute paired selection decisions and seed averaging in-process | matching out-of-fold predictions → logged differences and decisions | Feature, model and averaging comparisons |
 | `evaluate.py:train_final_and_predict` | Refit the selected GRU and generate the test probability table | complete training systems and test prefixes → `[900,14]` probabilities | Frozen prediction file and final test result |
 | `analysis.py:run` | Fit one-factor classical feature ablations and summarize errors | training data and held-out test-prefix lengths → JSON and plot | Classical fold-2 analysis |
 | `generation.py:run` | Train an event-only GRU and sample continuations | training events → rollout examples, distribution diagnostics, plot | Generation study |
