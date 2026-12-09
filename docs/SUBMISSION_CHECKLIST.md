@@ -2,9 +2,9 @@
 
 The project is not ready until all applicable items are checked.
 
-- [ ] Freeze the model only after the predeclared stop and adoption rules pass.
-- [ ] Complete the selected model's controlled analyses and generation study.
-- [ ] Log the reason before each permitted test score and record the final result.
+- [x] Freeze the model only after the predeclared stop and adoption rules pass.
+- [x] Complete the selected model's controlled analyses and generation study.
+- [x] Log the reason before each permitted test score and record the final result.
 - [ ] Replace all placeholders in the report, rerender its PDF, and verify each page.
 - [ ] Update the static presentation and speaker notes with the frozen results; rehearse the agreed duration.
 - [ ] Reproduce the submitted results from a fresh clone using the provided data and pinned requirements.

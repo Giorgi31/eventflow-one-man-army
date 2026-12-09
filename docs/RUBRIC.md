@@ -13,7 +13,7 @@ Team: **One man army**. Member: **Giorgi Kekenadze**. The user reports a present
 | Repository URL shared with teaching team | Public repository URL in `README.md`; LMS submission remains | TODO - submit URL through LMS |
 | One LMS submission at least two days before booked presentation slot | `docs/SUBMISSION_CHECKLIST.md`; 10 Dec midnight deadline is earlier than 13 Dec | TODO - presentation time needed |
 | Presentation and individual oral preparation | `deck/presentation.pdf`, `deck/slide_source.md`, separate `prep/ORAL_GUIDE.md` | IN PROGRESS - Giorgi's rehearsal and review |
-| Confirm 5-minute vs 10-minute presentation conflict | instructor confirmation recorded in journal | BLOCKED - user/instructor action |
+| Confirm any group-specific presentation timing override | course announcement specifies a 5-minute group presentation and about 10-minute individual oral | IN PROGRESS - check group-specific instructions |
 | Confirm solo team and 15 Dec slot against published rules | instructor/group-specific confirmation recorded in journal | BLOCKED - user/instructor action |
 
 ## Written report (20% of project; weights below are within report)
