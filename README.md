@@ -67,4 +67,4 @@ OpenAI Codex was used as a coding assistant to draft, edit, debug and review imp
 
 Giorgi Kekenadze led the project and made the substantive decisions about its problem framing, infrastructure and architecture, validation design, experimental methodology, model selection and interpretation of results. He reviewed the code, results and final materials. No AI-generated model weights, external model APIs, pretrained models or external training data were used for prediction.
 
-The repository is public at https://github.com/Giorgi31/eventflow-one-man-army. Include this URL in the LMS submission.
+Project repository (public): https://github.com/Giorgi31/eventflow-one-man-army
