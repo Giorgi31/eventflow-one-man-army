@@ -1,6 +1,6 @@
 # EventFlow - five-minute presentation source
 
-**WORKING DRAFT.** Giorgi Kekenadze, One man army. Results labelled PENDING must be replaced with measured, reviewed results before presenting. Ablation and generation numbers are from one held-out fold. The announced presentation duration is five minutes; a group-specific email mentions ten minutes, so confirm the applicable duration. Each slide is one static block with no staged text.
+**WORKING DRAFT.** Giorgi Kekenadze, One man army. The reduced-input GRU has been refit and scored. Ablation and generation numbers are from one held-out fold. The GitHub URL and final checks remain pending. The announced presentation duration is five minutes; a group-specific email mentions ten minutes, so confirm the applicable duration. Each slide is one static block with no staged text.
 
 ## Slide 1 - EventFlow: predicting the next event
 
@@ -12,7 +12,7 @@ Giorgi Kekenadze - One man army
 
 **Speaker:** Giorgi. **Time:** 0:00-0:30.
 
-**Notes:** Each system produces a history of operational events and sensor readings. My task is to estimate a probability distribution for the next event after the observed history. There are fourteen possible classes. The score is log loss, so an incorrect prediction is especially costly when the model assigns the correct event a very small probability. I will explain how I evaluated the models, what the history adds, and what the generated sequences reveal.
+**Spoken notes:** Each system produces a history of operational events and sensor readings. The task is to predict a probability distribution over fourteen possible next events. The score is log loss, which penalizes confident mistakes. A good system must place sensible probability on alternatives, not just select one class. I will explain how the evaluation works, why I chose the final model, and what the generated sequences reveal.
 
 ## Slide 2 - Evaluation matches the prediction task
 
@@ -27,7 +27,9 @@ Match the test-prefix length distribution
 
 **Speaker:** Giorgi. **Time:** 0:30-1:15.
 
-**Notes:** The training histories are complete, whereas the test histories stop immediately before the event we want to predict. The test prefixes are generally shorter: the median is 155 events compared with 185 for complete training histories. I therefore split whole systems into training and validation folds, then construct validation prefixes using the observed test-prefix lengths. Each cutoff is drawn first, and a held-out history long enough to have a next event is selected. Every fold repeats the empirical length distribution. All imputation and scaling values come from the training fold. This avoids using the same system on both sides of the validation split. It does not prove that I know exactly how the test prefixes were generated. Source: `results/eda_summary.json`; validation artifacts in `results/runs/`.
+**Spoken notes:** Training histories are complete, while each test history stops before the event to predict. Test prefixes are shorter: the median is 155 events, versus 185 for complete training histories. I split whole systems into training and validation folds. I draw cutoff lengths from the observed test-prefix distribution, then choose held-out histories long enough to have a next event. Preprocessing statistics come only from the training fold. This avoids sharing a system across the split, but it does not prove that we know the hidden test-cutoff mechanism. I compare predictions on matched prefixes and bootstrap whole systems, preserving their correlated examples.
+
+**Sources, not spoken:** `results/eda_summary.json`; validation artifacts in `results/runs/`.
 
 ## Slide 3 - Recent history improves the classical baseline
 
@@ -39,29 +41,31 @@ Match the test-prefix length distribution
 | Previous event | 1.766 |
 | Current record | 1.720 |
 | Recent history | 1.598 |
-| GRU | 1.538 |
+| Full-input GRU | 1.538 |
+| Selected reduced-input GRU | 1.546 |
 | Transformer | 1.558 |
 
 *Two screening folds, one seed. Lower is better.*
 
 **Speaker:** Giorgi. **Time:** 1:15-2:05.
 
-**Notes:** The uniform baseline checks the output and loss calculation. The classical history model adds recent event identities and time gaps. On screening folds the GRU scores 1.5382 and 1.5390 across seeds; the Transformer scores 1.5580 and 1.5635. Against the matching history model, GRU gains are 0.05962 ± 0.00537 and 0.05882 ± 0.00506; Transformer gains are 0.03977 ± 0.00554 and 0.03423 ± 0.00542. The GRU is ahead of the Transformer by 0.01985 ± 0.00420 and 0.02458 ± 0.00406 on paired prefixes. These are screening results only; independent confirmation is in progress. Fixed-split two-seed SD is 0.00057 for GRU and 0.00391 for Transformer, a coarse estimate. Sources: `V-uniform-s2210-20261207T190239Z-017`, `V-transition-s2210-20261207T190239Z-019`, `V-template_logistic-s2210-20261207T190239Z-021`, `V-history_logistic-s2210-20261207T190239Z-023`, `D-gru-s2210-20261207T191105Z-029`, `D-gru-s2211-20261207T191106Z-030`, `D-transformer-s2210-20261207T195925Z-031`, `D-transformer-s2211-20261207T195925Z-032`, `PAIR-gru-vs-transformer-screen-seed2210` and `PAIR-gru-vs-transformer-screen-seed2211`.
+**Spoken notes:** The uniform baseline checks the output and the loss calculation. A transition table uses the last event. The classical history model adds earlier event identities and measurement features. Both neural architectures improve on the classical history model. The full-input GRU has the lowest screening loss shown here. I chose a reduced-input GRU for the final pipeline, accepting a measurable loss trade-off to use fewer input types. These values are from two screening folds with one seed, not the common test set. On confirmation folds the reduced GRU's advantage over the Transformer falls just below the practical improvement threshold. It is therefore not a practically established win over the Transformer.
 
-## Slide 4 - Model choices and controlled tests
+**Sources, not spoken:** `V-uniform-s2210-20261207T190239Z-017`, `V-transition-s2210-20261207T190239Z-019`, `V-template_logistic-s2210-20261207T190239Z-021`, `V-history_logistic-s2210-20261207T190239Z-023`, `D-gru-s2210-20261207T191105Z-029`, `D-gru-s2210-20261208T121337Z-063`, `D-transformer-s2210-20261207T195925Z-031`, `PAIR-reduced-gru-vs-transformer-confirm`.
+
+## Slide 4 - What helped the selected GRU?
 
 **On slide**
 
-Classical: explicit event lags  
-GRU: recurrent hidden state  
-Transformer: masked attention  
-One-fold ablation: removing older events adds 0.121 ± 0.010 loss  
-Sensor differences add 0.002 ± 0.001 loss when removed  
-**Final model: PENDING**
+Context 1 instead of 64: +0.212 ± 0.011 loss  
+Remove event identity: +0.068 ± 0.006 loss  
+Longer reduced-GRU schedule: +0.0016 ± 0.0008 loss, rejected
 
 **Speaker:** Giorgi. **Time:** 2:05-2:50.
 
-**Notes:** The classical model relies on the features I construct. The GRU reads a sequence one event at a time; the Transformer applies masked attention. On one held-out fold, removing older event identities increased classical loss by 0.121 with paired standard error 0.010; other history features, including time gaps, remained. A hunch that sensor differences would materially help did not clear the adoption bar: removing them increased loss by 0.0016, with standard error 0.0013. These ablations are preliminary single-fold evidence on the classical candidate. Deep-model confirmation is in progress and final model choice remains pending. Source: `ANALYSIS-classical-fold2-seed2210`.
+**Spoken notes:** The selected GRU uses a 64-event context and masks numerical readings and gaps. On one held-out fold, retraining it with only one event increased loss by about 0.212. Removing event identity also increased loss, although correlated metadata remained. I expected a longer training schedule to help, but it slightly worsened screening loss and did not meet the adoption bar. Averaging seeds also fell short of the practical threshold. Masking the numerical channels has a measurable loss cost. The code still computes the numerical preprocessing and projection, so masking does not reduce implemented computation.
+
+**Sources, not spoken:** `PAIR-feature-remove_numeric_and_time-screen`, `PAIR-feature-remove_numeric_and_time-confirm`, `PAIR-reduced-gru-vs-transformer-confirm`, `PAIR-reduced-gru-12-vs-6-screen`, `AVG-gru-remove_numeric_and_time-screen-2210-2211`, `ABL-gru-context_1-20261208T172716Z-076`, `ABL-gru-context_4-20261208T172722Z-077`, `ABL-gru-remove_event-20261208T172938Z-080`, `ABL-gru-remove_metadata-20261208T172945Z-081`.
 
 ## Slide 5 - Generated continuations
 
@@ -74,17 +78,21 @@ One held-out fold; lower divergence is better
 
 **Speaker:** Giorgi. **Time:** 2:50-3:45.
 
-**Notes:** An event-only GRU generated four continuations of twenty events from each of one hundred held-out prefixes. Here are the first four events of one real future and one sample from that same prefix. For local ordering, the bigram divergence was 0.036 for the GRU, 0.030 for a simple transition generator and 0.191 for independent event sampling. The real-versus-real value was 0.041, based on two groups of one hundred held-out systems, and should not be treated as a precise bound. The generated unique-trigram fraction was 0.162, and 93.2% of generated five-grams appeared somewhere in training. The corresponding real five-gram rate was 93.4%; common patterns mean this does not prove copying. Each real future was repeated four times, so the real diversity fraction is not directly comparable. Source: `GEN-event-gru-20261207-reviewed`.
+**Spoken notes:** A separate event-only GRU generated four twenty-event continuations from each of one hundred held-out prefixes. Here are the first four events of a real future and one sample from the same prefix. I compared event frequencies, event ordering and diversity. The GRU's bigram divergence is much lower than independent sampling in this run, but the simple transition generator is also strong. A separate real-versus-real comparison gives useful context, although it uses only two groups of one hundred systems. About 93 percent of generated five-grams occurred somewhere in training, close to the real reference. Common short patterns mean that this does not establish copying. Real futures were repeated, so their diversity fraction is not directly comparable.
+
+**Sources, not spoken:** `GEN-event-gru-20261207-reviewed`.
 
 ## Slide 6 - Conclusions and limitations
 
 **On slide**
 
 Recent history improves the classical validation baseline  
-Final model and error analysis: **PENDING**  
+Refrozen reduced-input GRU: final test log loss 1.55737  
 The sampled GRU captures some local ordering  
 The simple transition generator remains competitive
 
 **Speaker:** Giorgi. **Time:** 3:45-5:00.
 
-**Notes:** Recent event identities help the classical model on the tested fold. The generator produces more realistic local event ordering than independent sampling in this run, but a first-order transition model is a strong reference and longer-range quality remains unverified. The deep-model confirmation and final error analysis still need completion. The validation cutoffs match observed test lengths, although the original cutoff mechanism is unknown. I will report the test score after selecting the pipeline using training-data validation. Three example labels were accidentally displayed during initial inspection; no score or tuning decision used them, and the access is recorded. [Replace pending statements after the pipeline is frozen.]
+**Spoken notes:** The selected model scored 1.55737 on the final test look. Its confirmation advantage over the Transformer was just below the practical bar, so I cannot claim a practically established win. In one held-out fold, the most frequent confusion was maintenance check predicted as cooling fault, with 99 mistakes among 475 maintenance-check targets. Rare classes had relatively few examples, so their estimates are less stable. The generator's longer-range quality remains unverified. The validation cutoffs match observed test lengths, but the original cutoff process is unknown. The dataset is simulated, which limits conclusions about real operational systems. During initial inspection, three example test labels were accidentally displayed. No score or tuning decision used those examples, and the access is recorded. The uniform sanity score and final score are separately logged. The final selection was frozen before that last score was calculated.
+
+**Sources, not spoken:** `ANALYSIS-gru-20261208T172849Z-079`, `results/test_looks.csv`.

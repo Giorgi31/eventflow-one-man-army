@@ -5,6 +5,7 @@ from __future__ import annotations
 import copy
 import csv
 import json
+import os
 import random
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -55,11 +56,24 @@ def set_seed(seed: int) -> None:
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed)
     if torch.backends.mps.is_available():
         torch.mps.manual_seed(seed)
 
 
 def device() -> torch.device:
+    requested = os.environ.get("EVENTFLOW_DEVICE", "auto")
+    if requested != "auto":
+        if requested == "cpu":
+            return torch.device("cpu")
+        if requested == "cuda" and torch.cuda.is_available():
+            return torch.device("cuda")
+        if requested == "mps" and torch.backends.mps.is_available():
+            return torch.device("mps")
+        raise ValueError(f"Requested device {requested!r} is unavailable.")
+    if torch.cuda.is_available():
+        return torch.device("cuda")
     return torch.device("mps" if torch.backends.mps.is_available() else "cpu")
 
 
@@ -567,7 +581,7 @@ def append_experiment(path: Path, row: dict[str, object]) -> None:
         "run_id", "timestamp", "stage", "model", "folds", "seeds", "context", "features", "cv_logloss", "cv_se",
         "control_run", "paired_improvement", "paired_se", "cutoff_median", "cutoff_p90", "verdict", "reason", "artifact", "config_json",
     ]
-    previous = list(csv.DictReader(path.open())) if path.exists() else []
+    previous = read_records(path)
     if any(old["run_id"] == str(row["run_id"]) for old in previous):
         raise ValueError(f"Run id {row['run_id']} already exists; records are immutable.")
     write_header = not path.exists()
@@ -578,9 +592,16 @@ def append_experiment(path: Path, row: dict[str, object]) -> None:
         writer.writerow({column: row.get(column, "") for column in columns})
 
 
+def read_records(path: Path) -> list[dict[str, str]]:
+    if not path.exists():
+        return []
+    with path.open(newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
 def regenerate_numbers(experiment_path: Path, numbers_path: Path, eda_path: Path, test_looks_path: Path) -> None:
     """Generate report/deck numbers solely from immutable run and test-look logs."""
-    experiments = list(csv.DictReader(experiment_path.open())) if experiment_path.exists() else []
+    experiments = read_records(experiment_path)
     runs = {}
     for row in experiments:
         values = dict(row)
@@ -595,8 +616,11 @@ def regenerate_numbers(experiment_path: Path, numbers_path: Path, eda_path: Path
         else:
             values["record_status"] = "current"
             values["interpretation"] = "Current prediction-weighted sequence bootstrap and fixed split/sampling seeds."
+        if values.get("stage") == "final_train" and values.get("artifact") == "predictions/final_probabilities.csv":
+            values["record_status"] = "superseded_prediction_file"
+            values["interpretation"] = "Historical provisional refit; mutable prediction path was overwritten and cannot be used as its original artifact."
         runs[values["run_id"]] = values
-    test_looks = list(csv.DictReader(test_looks_path.open())) if test_looks_path.exists() else []
+    test_looks = read_records(test_looks_path)
     final_scores = [row for row in test_looks if row.get("score_kind") == "final" and row.get("result", "").startswith("log_loss=")]
     payload = {
         "eda": json.loads(eda_path.read_text()) if eda_path.exists() else {},
@@ -618,6 +642,7 @@ def train_final_and_predict(
     learning_rate: float = 2e-3,
     weight_decay: float = 1e-4,
     batch_size: int = 192,
+    feature_variant: str = "full",
 ) -> tuple[pd.DataFrame, dict[str, object]]:
     """Refit a selected temporal model on training histories and predict test prefixes.
 
@@ -641,9 +666,9 @@ def train_final_and_predict(
     processor = DeepPreprocessor.fit(train_sequences)
     train_encoded = tensor_sequences(train_sequences, processor)
     test_encoded = tensor_sequences(test_sequences, processor)
-    train_samples = sample_prefixes(train_sequences, test_lengths, len(train_sequences) * 12, seed)
+    train_samples = sample_prefixes(train_sequences, test_lengths, len(train_sequences) * 8, seed)
     train_loader, test_loader = build_loaders(
-        train_encoded, test_encoded, train_samples, test_samples, context, batch_size
+        train_encoded, test_encoded, train_samples, test_samples, context, batch_size, feature_variant
     )
     cardinalities = [len(processor.categories[column]) + 1 for column in CATEGORICAL]
     numeric_dim = next(iter(train_encoded.values()))[1].shape[1]
@@ -673,6 +698,7 @@ def train_final_and_predict(
             loss_sum += float(loss.detach()) * len(target)
         scheduler.step()
         history.append(loss_sum / len(train_samples))
+        print(f"final {model_name} epoch {epoch + 1}/{epochs} train={history[-1]:.4f}", flush=True)
     probabilities, _ = predict_loader(model, test_loader, run_device)
     classes_by_index = [name for name, _ in sorted(processor.categories[EVENT].items(), key=lambda item: item[1])]
     output = pd.DataFrame(probabilities, columns=classes_by_index)

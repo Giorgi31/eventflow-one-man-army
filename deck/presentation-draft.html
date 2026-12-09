@@ -88,24 +88,25 @@
           <tr><td>Previous-event transition</td><td>1.766</td></tr>
           <tr><td>Current-record logistic</td><td>1.720</td></tr>
           <tr class="highlight"><td>History logistic</td><td>1.598</td></tr>
-          <tr><td>GRU</td><td class="pending">PENDING</td></tr>
-          <tr><td>Transformer</td><td class="pending">PENDING</td></tr>
+          <tr><td>Full-input GRU</td><td>1.538</td></tr>
+          <tr><td>Selected reduced-input GRU</td><td>1.546</td></tr>
+          <tr><td>Transformer</td><td>1.558</td></tr>
         </tbody>
       </table>
-      <p class="fine">Two screening folds, seed 2210. Lower is better. Separate confirmation folds: paired gain 0.121 ± 0.006, one seed.</p>
+      <p class="fine">Two screening folds, seed 2210. Lower is better. Final selected-model test log loss: 1.55737.</p>
     </div>
     <span class="number">03</span>
   </section>
 
   <section class="slide" aria-label="Slide 4: ablations">
     <span class="draft">WORKING DRAFT</span>
-    <h2>Which features helped the classical model?</h2>
+    <h2>What helped the selected GRU?</h2>
     <div class="result">
-      <div><strong>+0.121 ± 0.010</strong><p>loss when older event identities are removed</p></div>
-      <div><strong>+0.002 ± 0.001</strong><p>loss when sensor differences are removed</p></div>
+      <div><strong>+0.212 ± 0.011</strong><p>loss when the selected GRU uses context 1 instead of 64</p></div>
+      <div><strong>+0.068 ± 0.006</strong><p>loss when event identity is removed; correlated metadata remains</p></div>
     </div>
-    <p class="explain">The sensor-difference hunch fell below the practical improvement bar.</p>
-    <p class="fine">One held-out fold; paired standard errors. Other time-history features remain in the event-identity ablation.</p>
+    <p class="explain">A longer reduced-GRU schedule was a failed hunch: +0.0016 ± 0.0008 loss on screening folds.</p>
+    <p class="fine">Ablations: one held-out fold; paired standard errors. Numeric and gap interventions are no-ops because those inputs are masked.</p>
     <p class="models">Classical: event lags &nbsp;&nbsp; GRU: recurrent state &nbsp;&nbsp; Transformer: masked attention</p>
     <span class="number">04</span>
   </section>
@@ -130,7 +131,7 @@
       <p>The sampled GRU captures some local ordering; a simple transition generator is a strong reference.</p>
       <p>Longer-range generation quality remains unverified.</p>
     </div>
-    <p class="summary-pending">FINAL MODEL, DEEP COMPARISON AND TEST SCORE: PENDING</p>
+    <p class="summary-pending">FINAL TEST LOG LOSS 1.55737 &nbsp; | &nbsp; REPOSITORY LINK: PENDING</p>
     <span class="number">06</span>
   </section>
 </main>

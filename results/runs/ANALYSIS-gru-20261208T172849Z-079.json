@@ -1,0 +1,190 @@
+{
+  "run_id": "ANALYSIS-gru-20261208T172849Z-079",
+  "feature_variant": "remove_numeric_and_time",
+  "scope": "One held-out fold; fixed-model inference interventions without retraining. Zeroed numerical channels set means and not-missing indicators; zeroed time gap can be outside training support. One-event input retains the last gap and absolute position. Not retrained ablations.",
+  "log_loss": 1.5160099267959595,
+  "bootstrap_se": 0.0214236122550898,
+  "interventions": {
+    "remove_numeric": {
+      "log_loss": 1.5160099267959595,
+      "paired": {
+        "candidate_minus_control": 0.0,
+        "improvement": -0.0,
+        "paired_bootstrap_se": 0.0,
+        "clears_practical_bar": false,
+        "clears_uncertainty_bar": false,
+        "sequences": 1129
+      }
+    },
+    "remove_time_gap": {
+      "log_loss": 1.5160099267959595,
+      "paired": {
+        "candidate_minus_control": 0.0,
+        "improvement": -0.0,
+        "paired_bootstrap_se": 0.0,
+        "clears_practical_bar": false,
+        "clears_uncertainty_bar": false,
+        "sequences": 1129
+      }
+    },
+    "last_event_only": {
+      "log_loss": 1.9728529453277588,
+      "paired": {
+        "candidate_minus_control": 0.45684312608506944,
+        "improvement": -0.45684312608506944,
+        "paired_bootstrap_se": 0.01432771479849114,
+        "clears_practical_bar": false,
+        "clears_uncertainty_bar": false,
+        "sequences": 1129
+      },
+      "note": "One GRU update from a zero initial state; disables access to earlier recurrent history."
+    }
+  },
+  "per_class": [
+    {
+      "target": "COMPONENT_REPLACED",
+      "size": 174,
+      "mean": 2.7217118740081787
+    },
+    {
+      "target": "CONTROL_ALERT",
+      "size": 22,
+      "mean": 4.45453405380249
+    },
+    {
+      "target": "COOLING_ACTIVATED",
+      "size": 184,
+      "mean": 2.5331995487213135
+    },
+    {
+      "target": "COOLING_FAULT",
+      "size": 338,
+      "mean": 1.0979549884796143
+    },
+    {
+      "target": "EMERGENCY_STOP",
+      "size": 164,
+      "mean": 2.786879301071167
+    },
+    {
+      "target": "LOAD_DECREASE",
+      "size": 71,
+      "mean": 3.467163562774658
+    },
+    {
+      "target": "LOAD_INCREASE",
+      "size": 115,
+      "mean": 2.827143669128418
+    },
+    {
+      "target": "MAINTENANCE_CHECK",
+      "size": 475,
+      "mean": 1.6859794855117798
+    },
+    {
+      "target": "PRESSURE_WARNING",
+      "size": 44,
+      "mean": 3.8947999477386475
+    },
+    {
+      "target": "RECOVERY",
+      "size": 1134,
+      "mean": 0.4649246037006378
+    },
+    {
+      "target": "ROUTINE_CHECK",
+      "size": 21,
+      "mean": 3.825284719467163
+    },
+    {
+      "target": "SENSOR_RESET",
+      "size": 50,
+      "mean": 3.308290958404541
+    },
+    {
+      "target": "TEMP_WARNING",
+      "size": 406,
+      "mean": 1.5544134378433228
+    },
+    {
+      "target": "VIBRATION_WARNING",
+      "size": 402,
+      "mean": 1.602558970451355
+    }
+  ],
+  "by_length": [
+    {
+      "range": "(88.999, 119.0]",
+      "count": 864,
+      "log_loss": 1.4391242265701294
+    },
+    {
+      "range": "(119.0, 149.0]",
+      "count": 796,
+      "log_loss": 1.525652527809143
+    },
+    {
+      "range": "(149.0, 179.0]",
+      "count": 836,
+      "log_loss": 1.5522758960723877
+    },
+    {
+      "range": "(179.0, 220.0]",
+      "count": 1104,
+      "log_loss": 1.5417664051055908
+    }
+  ],
+  "confused_pairs": [
+    {
+      "true": "MAINTENANCE_CHECK",
+      "predicted": "COOLING_FAULT",
+      "count": 99
+    },
+    {
+      "true": "MAINTENANCE_CHECK",
+      "predicted": "VIBRATION_WARNING",
+      "count": 93
+    },
+    {
+      "true": "VIBRATION_WARNING",
+      "predicted": "MAINTENANCE_CHECK",
+      "count": 81
+    },
+    {
+      "true": "MAINTENANCE_CHECK",
+      "predicted": "TEMP_WARNING",
+      "count": 73
+    },
+    {
+      "true": "COMPONENT_REPLACED",
+      "predicted": "RECOVERY",
+      "count": 72
+    },
+    {
+      "true": "MAINTENANCE_CHECK",
+      "predicted": "RECOVERY",
+      "count": 71
+    },
+    {
+      "true": "TEMP_WARNING",
+      "predicted": "COOLING_FAULT",
+      "count": 61
+    },
+    {
+      "true": "COOLING_ACTIVATED",
+      "predicted": "TEMP_WARNING",
+      "count": 59
+    },
+    {
+      "true": "TEMP_WARNING",
+      "predicted": "VIBRATION_WARNING",
+      "count": 58
+    },
+    {
+      "true": "LOAD_INCREASE",
+      "predicted": "RECOVERY",
+      "count": 57
+    }
+  ],
+  "best_epoch": 6
+}

@@ -1,2 +1,4 @@
 timestamp,score_kind,reason,command,run_id,prediction_sha256,result
 2026-12-07 (time not recorded),precontrol_inspection,Assistant-run inspection displayed header and three sample labels before access control existed; no scoring or decisions used them,manual inspection,M001,,no score
+2026-12-08T22:48:53+00:00,sanity,Predeclared uniform baseline sanity check after model freeze and final analysis.,python run.py final-score,SANITY-uniform,e5ba19507e2e0ae1f611f90ee147f6e76093d25c219e9f04b4ba7ebd37520b42,log_loss=2.63906
+2026-12-08T22:48:58+00:00,final,Single final evaluation of the refrozen reduced-input GRU after training-data model selection and analyses.,python run.py final-score,F-gru-20261208T172836Z-078,ba1cb7e5309199b34ffe3c28e8846badf2839ffad19150c2cf9cff4a45f669c5,log_loss=1.55737

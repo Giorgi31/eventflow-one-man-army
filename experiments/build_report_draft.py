@@ -8,6 +8,7 @@ root: .venv/bin/python experiments/build_report_draft.py
 from __future__ import annotations
 
 import html
+import argparse
 import re
 from pathlib import Path
 
@@ -33,9 +34,19 @@ from reportlab.platypus import (
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "report" / "report.md"
 OUTPUT = ROOT / "report" / "report-draft.pdf"
+FINAL = False
 
-pdfmetrics.registerFont(TTFont("Arial", "/System/Library/Fonts/Supplemental/Arial.ttf"))
-pdfmetrics.registerFont(TTFont("Arial-Bold", "/System/Library/Fonts/Supplemental/Arial Bold.ttf"))
+font_pairs = [
+    (Path("/System/Library/Fonts/Supplemental/Arial.ttf"), Path("/System/Library/Fonts/Supplemental/Arial Bold.ttf")),
+    (Path("/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf"), Path("/usr/share/fonts/truetype/liberation2/LiberationSans-Bold.ttf")),
+    (Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"), Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")),
+]
+fonts = next(((regular, bold) for regular, bold in font_pairs if regular.exists() and bold.exists()), None)
+if fonts is None:
+    raise FileNotFoundError("Install Arial, Liberation Sans or DejaVu Sans to render the report.")
+print(f"Report font: {fonts[0]}")
+pdfmetrics.registerFont(TTFont("Arial", str(fonts[0])))
+pdfmetrics.registerFont(TTFont("Arial-Bold", str(fonts[1])))
 pdfmetrics.registerFontFamily("Arial", normal="Arial", bold="Arial-Bold", italic="Arial", boldItalic="Arial-Bold")
 
 styles = getSampleStyleSheet()
@@ -89,7 +100,7 @@ def footer(canvas, document) -> None:
     width, _ = A4
     canvas.setFont("Arial-Bold", 8)
     canvas.setFillColor(colors.HexColor("#a53129"))
-    canvas.drawString(18 * mm, 13 * mm, "WORKING DRAFT - NOT FOR SUBMISSION")
+    canvas.drawString(18 * mm, 13 * mm, "EventFlow" if FINAL else "WORKING DRAFT - NOT FOR SUBMISSION")
     canvas.setFont("Arial", 8)
     canvas.setFillColor(colors.HexColor("#465767"))
     canvas.drawRightString(width - 18 * mm, 13 * mm, str(document.page))
@@ -97,6 +108,16 @@ def footer(canvas, document) -> None:
 
 
 def main() -> None:
+    global OUTPUT, FINAL
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--final", action="store_true", help="Render only after all placeholders are resolved")
+    args = parser.parse_args()
+    FINAL = args.final
+    if FINAL:
+        text = SOURCE.read_text()
+        if any(phrase in text for phrase in ("PENDING", "WORKING DRAFT", "URL TO BE ADDED", "NOT READY FOR SUBMISSION")):
+            raise ValueError("The report has unresolved placeholders or draft markings.")
+        OUTPUT = ROOT / "report" / "report.pdf"
     lines = SOURCE.read_text().splitlines()
     document = SimpleDocTemplate(str(OUTPUT), pagesize=A4, leftMargin=19 * mm, rightMargin=19 * mm, topMargin=18 * mm, bottomMargin=20 * mm, title="EventFlow - Working Draft", author="Giorgi Kekenadze")
     story = []

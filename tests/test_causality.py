@@ -104,6 +104,13 @@ class CausalityTest(unittest.TestCase):
         _, numeric, _ = dataset[0]
         self.assertTrue(np.all(numeric.numpy()[:, :32] == 0))
         self.assertTrue(np.array_equal(encoded["unit"][1], before))
+        original_categorical = encoded["unit"][0].copy()
+        dataset = PrefixDataset(encoded, [("unit", 10)], 8, "remove_numeric_and_time_metadata")
+        categorical, numeric, _ = dataset[0]
+        self.assertTrue(np.all(categorical.numpy()[:, 1:] == 0))
+        self.assertTrue(np.all(numeric.numpy()[:, :32] == 0))
+        self.assertTrue(np.all(numeric.numpy()[:, -2] == 0))
+        self.assertTrue(np.array_equal(encoded["unit"][0], original_categorical))
 
 
 if __name__ == "__main__":

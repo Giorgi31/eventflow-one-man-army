@@ -35,11 +35,17 @@ class PrefixDataset(Dataset):
         numeric = torch.from_numpy(nums[start:prefix_length])
         if self.feature_variant != "full":
             numeric = numeric.clone()
-            if self.feature_variant == "remove_numeric":
+            if self.feature_variant in {"remove_numeric", "remove_numeric_and_time", "remove_numeric_and_time_event", "remove_numeric_and_time_metadata"}:
                 numeric[:, :32] = 0
-            elif self.feature_variant == "remove_time_gap":
+            if self.feature_variant in {"remove_time_gap", "remove_numeric_and_time", "remove_numeric_and_time_event", "remove_numeric_and_time_metadata"}:
                 numeric[:, -2] = 0
-            else:
+            if self.feature_variant.endswith("_event"):
+                categorical = categorical.clone()
+                categorical[:, 0] = 0
+            if self.feature_variant.endswith("_metadata"):
+                categorical = categorical.clone()
+                categorical[:, 1:] = 0
+            if self.feature_variant not in {"remove_numeric", "remove_time_gap", "remove_numeric_and_time", "remove_numeric_and_time_event", "remove_numeric_and_time_metadata"}:
                 raise ValueError(f"Unknown feature variant {self.feature_variant}.")
         return categorical, numeric, int(labels[prefix_length]) if prefix_length < len(labels) else 0
 

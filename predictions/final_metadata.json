@@ -1,0 +1,32 @@
+{
+  "classes": [
+    "COMPONENT_REPLACED",
+    "CONTROL_ALERT",
+    "COOLING_ACTIVATED",
+    "COOLING_FAULT",
+    "EMERGENCY_STOP",
+    "LOAD_DECREASE",
+    "LOAD_INCREASE",
+    "MAINTENANCE_CHECK",
+    "PRESSURE_WARNING",
+    "RECOVERY",
+    "ROUTINE_CHECK",
+    "SENSOR_RESET",
+    "TEMP_WARNING",
+    "VIBRATION_WARNING"
+  ],
+  "device": "mps",
+  "epochs": 6,
+  "feature_variant": "remove_numeric_and_time",
+  "model": "gru",
+  "prediction_sha256": "ba1cb7e5309199b34ffe3c28e8846badf2839ffad19150c2cf9cff4a45f669c5",
+  "run_id": "F-gru-20261208T172836Z-078",
+  "train_loss": [
+    1.6757349108182467,
+    1.590676026711097,
+    1.5621739777785082,
+    1.5433323166186992,
+    1.5246934947233934,
+    1.5128837566375732
+  ]
+}
