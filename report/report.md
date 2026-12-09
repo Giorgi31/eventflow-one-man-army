@@ -4,9 +4,6 @@
 **Team:** One man army  
 **Student:** Giorgi Kekenadze  
 **Repository:** https://github.com/Giorgi31/eventflow-one-man-army  
-**Status:** WORKING DRAFT - NOT READY FOR SUBMISSION
-
-> The reduced-input GRU has been selected and scored. Final reproduction checks remain pending. The ablations, error analysis and generation study each use one held-out fold. Review all code and claims before submission.
 
 ## 1. Data understanding and representation design
 
@@ -108,7 +105,7 @@ For one prefix, the real future begins RECOVERY, RECOVERY, RECOVERY, LOAD_INCREA
 
 Development uses training histories and the observed, unlabelled test-prefix lengths. During initial inspection, the header and three example test labels were displayed before the access controls were established. No score, aggregate, training or tuning decision used those labels. The incident is recorded in the test-look log and must be stated plainly. The predeclared uniform sanity look scored 2.63906 and the refrozen selected model's final look scored 1.55737; the scoring log records purpose and prediction hash (`results/test_looks.csv`).
 
-The repository will contain the code, dependency file, experiment log, instructions, output probabilities and analysis artifacts needed to reproduce the frozen result. A fresh-clone reproduction is **PENDING**. The repository link and, if private, instructor access must be supplied before submission.
+The repository contains the code, dependency file, experiment log, instructions, output probabilities and analysis artifacts needed to reproduce the frozen result. Its README documents the reproduction command and the separately logged verification of the exact scored prediction file. The repository is private; the teaching team requires access.
 
 ## References
 

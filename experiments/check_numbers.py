@@ -26,6 +26,7 @@ for document in documents:
             continue
         # Paths, run ids and source references are identifiers, not claims.
         prose = re.sub(r"`[^`]*`|\]\([^)]*\)|https?://\S+", "", line)
+        prose = re.sub(r"\bSHA-256\b", "", prose)
         prose = re.sub(r"(?<=\d),(?=\d{3}(?:\D|$))", "", prose)
         prose = re.sub(r"\b\d{1,2}:\d{2}\b", "", prose)  # speaker timing, not a measured claim
         for match in numeric.finditer(prose):

@@ -90,6 +90,7 @@ def run_eda(train: pd.DataFrame, test: pd.DataFrame) -> None:
     (RESULTS / "eda_summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n")
 
     plt.style.use("seaborn-v0_8-whitegrid")
+    plt.rcParams.update({"font.size": 12, "axes.titlesize": 14, "axes.labelsize": 12, "xtick.labelsize": 11, "ytick.labelsize": 11, "legend.fontsize": 10})
     figure, axis = plt.subplots(figsize=(7.2, 4.1))
     bins = np.arange(85, 256, 5)
     axis.hist(train_lengths, bins=bins, alpha=0.72, label="training complete histories")
@@ -100,10 +101,12 @@ def run_eda(train: pd.DataFrame, test: pd.DataFrame) -> None:
     figure.savefig(FIGURES / "eda_prefix_lengths.png", dpi=180)
     plt.close(figure)
 
-    event_share = train[EVENT].value_counts(normalize=True).sort_values()
-    figure, axis = plt.subplots(figsize=(8.2, 4.8))
-    axis.barh(event_share.index, event_share.values, color="#3b82b6")
-    axis.set(xlabel="share of training events", title="Event classes are imbalanced: calibrate probabilities")
+    event_share = train[EVENT].value_counts(normalize=True)
+    top_classes = event_share.iloc[:7]
+    display_share = pd.concat([top_classes, pd.Series({"Other 7 classes": event_share.iloc[7:].sum()})]).sort_values()
+    figure, axis = plt.subplots(figsize=(8.0, 4.8))
+    axis.barh([name.replace("_", " ") for name in display_share.index], display_share.values, color="#3b82b6")
+    axis.set(xlabel="share of training events", title="Most common event classes (others combined)")
     figure.tight_layout()
     figure.savefig(FIGURES / "eda_class_balance.png", dpi=180)
     plt.close(figure)

@@ -2,17 +2,17 @@
 
 Status key: `TODO`, `IN PROGRESS`, `DONE`, `BLOCKED`.
 
-Team: **One man army**. Member: **Giorgi Kekenadze**. The user reports a presentation on **15 December 2026**; its time and format are not yet confirmed.
+Team: **One man army**. Member: **Giorgi Kekenadze**. The user reports a presentation on **15 December 2026**; its time and format are not yet confirmed. The private repository is `https://github.com/Giorgi31/eventflow-one-man-army`; instructor access remains to be granted.
 
 ## Delivery and schedule
 
 | Requirement | Evidence / artifact | Status |
 |---|---|---|
-| Report PDF, 5-8 pages excluding cover and references | `report/report.pdf`, built from `report/report.md` | TODO |
-| Team name, student names and repository link on cover | report cover template; One man army / Giorgi Kekenadze | TODO - repository URL needed |
-| Repository URL shared with teaching team | `README.md` submission checklist | TODO - user action |
+| Report PDF, 5-8 pages excluding cover and references | `report/report.pdf`, built from `report/report.md`; seven total pages | DONE - full reproduction still running |
+| Team name, student names and repository link on cover | report cover; One man army / Giorgi Kekenadze and private repo URL | DONE |
+| Repository URL shared with teaching team | `README.md` submission checklist | TODO - private repo invite and LMS submission |
 | One LMS submission at least two days before booked presentation slot | `docs/SUBMISSION_CHECKLIST.md`; 10 Dec midnight deadline is earlier than 13 Dec | TODO - presentation time needed |
-| Presentation and individual oral preparation | `deck/`, `prep/ORAL_GUIDE.md` | TODO |
+| Presentation and individual oral preparation | `deck/presentation.pdf`, `deck/slide_source.md`, separate `prep/ORAL_GUIDE.md` | IN PROGRESS - Giorgi's rehearsal and review |
 | Confirm 5-minute vs 10-minute presentation conflict | instructor confirmation recorded in journal | BLOCKED - user/instructor action |
 | Confirm solo team and 15 Dec slot against published rules | instructor/group-specific confirmation recorded in journal | BLOCKED - user/instructor action |
 
@@ -20,39 +20,39 @@ Team: **One man army**. Member: **Giorgi Kekenadze**. The user reports a present
 
 | Rubric line | Weight | Evidence / artifact | Status |
 |---|---:|---|---|
-| Data understanding and representation design | 30% | EDA figures, preprocessing description, feature ablation | IN PROGRESS |
-| Model development and comparison | 30% | Classical, GRU, Transformer comparison table and model diagrams | TODO |
-| Optimisation and experimental rigor | 15% | Grouped exact-prefix-matched CV, paired bootstrap, seed-noise check, experiment log, adoption rule | IN PROGRESS |
-| Results, ablations and error analysis | 15% | Final table, one-factor ablations, per-class/confusion/length figures | TODO |
-| Generative event-sequence analysis | 10% | sampled rollouts, real/reference comparison, marginal/order/diversity diagnostics in `results/generation.json` | IN PROGRESS - report and deck integration/review |
+| Data understanding and representation design | 30% | EDA figures, preprocessing description, feature ablation | DONE |
+| Model development and comparison | 30% | Classical, GRU and Transformer comparison and explanations | DONE |
+| Optimisation and experimental rigor | 15% | Grouped exact-prefix-matched CV, paired bootstrap, seed-noise check, experiment log, adoption rule | DONE |
+| Results, ablations and error analysis | 15% | Final table, one-factor ablations, per-class/confusion/length analysis | DONE |
+| Generative event-sequence analysis | 10% | sampled rollouts, real/reference comparison, marginal/order/diversity diagnostics in `results/generation.json` | DONE |
 
 ## Presentation (30% of project)
 
 | Requirement | Evidence / artifact | Status |
 |---|---|---|
-| Problem, evidence, results, limitations and conclusion are clear | concise deck and speaker notes | TODO |
-| All members participate equally | notes for Giorgi Kekenadze; solo-team approval unconfirmed | TODO |
-| At least one rollout and main generation diagnostics | generation slide in `deck/slide_source.md` | IN PROGRESS - visual deck pending |
-| A rejected hunch is explained with evidence | "What did not help" slide | TODO |
+| Problem, evidence, results, limitations and conclusion are clear | concise deck and speaker notes | DONE - rehearse before presenting |
+| All members participate equally | notes for Giorgi Kekenadze; solo-team approval unconfirmed | BLOCKED - confirmation |
+| At least one rollout and main generation diagnostics | generation slide in `deck/presentation.pdf` | DONE |
+| A rejected hunch is explained with evidence | longer-schedule result in slide 4 | DONE |
 
 ## Individual oral (40% of project)
 
 | Requirement | Evidence / artifact | Status |
 |---|---|---|
-| Explain the complete pipeline and any individual contribution | `prep/ORAL_GUIDE.md`, code map, learning logs | TODO |
-| Justify choices, hyperparameters, limitations and rejected ideas | decision journal and drill cards | IN PROGRESS |
-| Explain data, validation, architectures, training and generation | diagrams and board derivations in oral guide | TODO |
-| Be ready for relevant submitted labs | `prep/LAB_REVIEW.md` | TODO |
+| Explain the complete pipeline and any individual contribution | `prep/ORAL_GUIDE.md`, code map, learning logs | IN PROGRESS - Giorgi must complete contribution and practice |
+| Justify choices, hyperparameters, limitations and rejected ideas | decision journal and drill cards | IN PROGRESS - Giorgi's review |
+| Explain data, validation, architectures, training and generation | derivations in oral guide | IN PROGRESS - Giorgi's practice |
+| Be ready for relevant submitted labs | `prep/LAB_REVIEW.md` | IN PROGRESS - identify actual submissions and review |
 
 ## Code and reproducibility (10% of project)
 
 | Rubric line | Weight | Evidence / artifact | Status |
 |---|---:|---|---|
-| Reproducibility | 50% | pinned requirements, one command, fixed seeds, fresh-clone test | IN PROGRESS |
-| Code quality and experiment records | 50% | <=8 readable source files, `results/experiments.csv`, code tour | IN PROGRESS |
-| No leakage / train-only fitted preprocessing |  | grouped splits, expanded causality test, fold-local encoders/scalers | IN PROGRESS - final pipeline review |
-| Test-label governance |  | Two-look score budget and immutable audit in `results/test_looks.csv`; pre-control exposure candidly documented in journal | IN PROGRESS |
-| AI use disclosure |  | README section, finalized by team | TODO - wording left to team |
+| Reproducibility | 50% | pinned requirements, one command, fixed seeds; fresh-clone dependencies and tests passed | IN PROGRESS - full workflow running |
+| Code quality and experiment records | 50% | <=8 readable source files, `results/experiments.csv`, code tour | DONE - full reproduction still running |
+| No leakage / train-only fitted preprocessing |  | grouped splits, expanded causality test, fold-local encoders/scalers | DONE - test-label inspection incident separately recorded |
+| Test-label governance |  | Two-look score budget and immutable audit in `results/test_looks.csv`; pre-control exposure candidly documented in journal | DONE |
+| AI use disclosure |  | README section listing tool, uses and files | IN PROGRESS - Giorgi review |
 
 ## Backward plan (as of 7 Dec 2026)
 

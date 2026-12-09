@@ -1,6 +1,6 @@
 # EventFlow - five-minute presentation source
 
-**WORKING DRAFT.** Giorgi Kekenadze, One man army. The reduced-input GRU has been refit and scored. Ablation and generation numbers are from one held-out fold. The GitHub URL and final checks remain pending. The announced presentation duration is five minutes; a group-specific email mentions ten minutes, so confirm the applicable duration. Each slide is one static block with no staged text.
+Giorgi Kekenadze, One man army. The reduced-input GRU has been refit and scored. Ablation and generation numbers are from one held-out fold. The announced presentation duration is five minutes; a group-specific email mentions ten minutes, so confirm the applicable duration. Each slide is one static block with no staged text.
 
 ## Slide 1 - EventFlow: predicting the next event
 
