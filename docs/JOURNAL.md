@@ -53,3 +53,7 @@ This is the source record for decisions, findings and mistakes. Run IDs refer to
 ## 2026-12-09
 
 - M012 — A fresh-clone full reproduction recreated the baselines and model runs but stopped when a child Python process could not open OpenMP shared memory in the sandbox. The comparison routines were moved into `src/eventflow/comparisons.py` and now execute in the existing process. Synthetic tests and in-process comparison checks pass; the corrected end-to-end workflow must still be verified.
+
+## 2026-12-10
+
+- M013 — The public repository was cloned at `d9c2b78`, installed from pinned requirements in Python 3.9.6, and run with `python run.py all --model gru --variant remove_numeric_and_time --epochs 6` on Apple MPS. The workflow completed in about six hours using only the training and unlabeled test-prefix CSVs; no test-label file was copied or opened. All six unit tests and `experiments/check_numbers.py` passed. The new final-refit probabilities are not byte-identical to the frozen scored file: mean absolute probability difference 2.29e-5, maximum 6.84e-4, and matching top class for 899/900 prefixes. No test score was calculated; keep the original frozen prediction file and recorded score 1.55737.

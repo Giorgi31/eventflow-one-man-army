@@ -8,7 +8,7 @@ Team: **One man army**. Member: **Giorgi Kekenadze**. The user reports a present
 
 | Requirement | Evidence / artifact | Status |
 |---|---|---|
-| Report PDF, 5-8 pages excluding cover and references | `report/report.pdf`, built from `report/report.md`; seven total pages | DONE - fresh-clone full reproduction remains pending |
+| Report PDF, 5-8 pages excluding cover and references | `report/report.pdf`, built from `report/report.md`; seven total pages | DONE |
 | Team name, student names and repository link on cover | report cover; One man army / Giorgi Kekenadze and public repo URL | DONE |
 | Repository URL shared with teaching team | Public repository URL in `README.md`; LMS submission remains | TODO - submit URL through LMS |
 | One LMS submission at least two days before booked presentation slot | `docs/SUBMISSION_CHECKLIST.md`; 10 Dec midnight deadline is earlier than 13 Dec | TODO - presentation time needed |
@@ -48,8 +48,8 @@ Team: **One man army**. Member: **Giorgi Kekenadze**. The user reports a present
 
 | Rubric line | Weight | Evidence / artifact | Status |
 |---|---:|---|---|
-| Reproducibility | 50% | pinned requirements, one command, fixed seeds; fresh-clone dependencies and tests passed | IN PROGRESS - full workflow running |
-| Code quality and experiment records | 50% | <=8 readable source files, `results/experiments.csv`, code tour | DONE - full reproduction still running |
+| Reproducibility | 50% | pinned requirements, one command, fixed seeds; clean-clone workflow and tests passed | DONE - regenerated MPS predictions vary slightly from the frozen file; see `M013` |
+| Code quality and experiment records | 50% | <=8 readable source files, `results/experiments.csv`, code tour | DONE - clean-clone full workflow completed |
 | No leakage / train-only fitted preprocessing |  | grouped splits, expanded causality test, fold-local encoders/scalers | DONE - test-label inspection incident separately recorded |
 | Test-label governance |  | Two-look score budget and immutable audit in `results/test_looks.csv`; pre-control exposure candidly documented in journal | DONE |
 | AI use disclosure |  | README section listing tool, uses and files | IN PROGRESS - Giorgi review |

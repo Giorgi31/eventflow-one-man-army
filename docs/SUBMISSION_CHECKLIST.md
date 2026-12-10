@@ -5,10 +5,11 @@ The project is not ready until all applicable items are checked.
 - [x] Freeze the model only after the predeclared stop and adoption rules pass.
 - [x] Complete the selected model's controlled analyses and generation study.
 - [x] Log the reason before each permitted test score and record the final result.
-- [ ] Replace all placeholders in the report, rerender its PDF, and verify each page.
+- [x] Replace report placeholders and rerender the final PDF; it has seven pages.
 - [ ] Update the static presentation and speaker notes with the frozen results; rehearse the agreed duration.
-- [ ] Reproduce the submitted results from a fresh clone using the provided data and pinned requirements.
-- [ ] Run the numbers check and independent rubric, leakage, code and wording review.
+- [x] Run the full workflow from a clean clone with pinned requirements and train/prefix data; MPS predictions vary slightly from the frozen file (see `M013`).
+- [x] Run the clean-clone unit tests and numbers check.
+- [ ] Complete the final independent rubric, leakage and wording review.
 - [ ] Giorgi reads and understands every submitted line, result and design decision, and reviews relevant labs.
 - [x] Create and publish the Git repository; its URL is on the report cover: https://github.com/Giorgi31/eventflow-one-man-army.
 - [ ] Submit the repository URL through the LMS.

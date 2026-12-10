@@ -29,7 +29,7 @@ The full analysis and prediction workflow can be rerun with:
 .venv/bin/python run.py all --model gru --variant remove_numeric_and_time --epochs 6
 ```
 
-It repeats cross-validation, the learning curve, ablations and rollouts, and writes final probabilities. It does not reopen the test labels. EDA and tests normally take minutes; baseline fitting, deep-model cross-validation and ablations together take hours on a CPU. The precise full-workflow runtime and fresh-clone end-to-end reproduction have not yet been measured. To select a device explicitly, set `EVENTFLOW_DEVICE=cpu`, `cuda`, or `mps`; unavailable requested devices fail rather than silently changing hardware.
+It repeats cross-validation, the learning curve, ablations and rollouts, and writes final probabilities. It does not reopen the test labels. EDA and tests normally take minutes; the full workflow took about six hours on an Apple MPS machine in the clean-clone run documented below. To select a device explicitly, set `EVENTFLOW_DEVICE=cpu`, `cuda`, or `mps`; unavailable requested devices fail rather than silently changing hardware.
 
 | Step | Approximate local time |
 |---|---|
@@ -39,11 +39,15 @@ It repeats cross-validation, the learning curve, ablations and rollouts, and wri
 | Two-fold baseline screen | Several minutes on CPU |
 | One deep-model screen | Tens of minutes on CPU; varies with epochs and hardware |
 | Event-only generation study | About nine seconds in the recorded local run |
-| Full workflow | Multiple hours; the fresh-clone end-to-end run is in progress |
+| Full workflow | About six hours on Apple MPS in the clean-clone run |
 
 For a grader independently verifying the recorded final score in a fresh clone, run `.venv/bin/python run.py verify-score --data-dir data`. This intentionally reads the supplied labels again, logs that verification before access, and accepts only the exact previously scored prediction file and SHA-256 hash. It is an audit of the fixed score, not permission to score a new candidate or tune on the test set. The project team has not run this extra verification on the real labels.
 
-`results/experiments.csv` holds runs, their configurations and held-out prediction-loss artifacts. `results/numbers.json` is generated from the records. Earlier records flagged historical in the JSON have superseded uncertainty estimates; use current runs for reporting. A full fresh-clone reproduction remains to be completed.
+On 10 December 2026, a clean clone of commit `d9c2b78` was installed from the pinned requirements and run with `python run.py all --model gru --variant remove_numeric_and_time --epochs 6`. The run completed using only `eventflow_train.csv` and the unlabeled `eventflow_test.csv`; it did not include or open `eventflow_test_labels.csv`. The six unit tests and `experiments/check_numbers.py` passed in that clone.
+
+The fresh MPS refit produced probabilities that were close to, but not byte-identical with, the frozen scored file. Do not replace the frozen scored predictions with this rerun. No test labels were opened and no new test score was calculated; the recorded final score remains 1.55737. See `M013` in `docs/JOURNAL.md` for the comparison.
+
+`results/experiments.csv` holds runs, their configurations and held-out prediction-loss artifacts. `results/numbers.json` is generated from the records. Earlier records flagged historical in the JSON have superseded uncertainty estimates; use current runs for reporting.
 
 ## Recorded results
 
